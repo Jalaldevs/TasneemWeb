@@ -3,82 +3,329 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Explore Tasneem Premium monthly and yearly plans for the mobile app." />
-    <meta name="theme-color" content="#061632" />
-    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <meta name="description" content="Make room for what matters with Tasneem. Explore monthly and yearly Premium plans, prayer times, Quran and Sunnah for iOS and Android." />
+    <meta name="author" content="JalalDevs" />
+    <meta property="og:title" content="Tasneem Premium — A little closer, every day" />
+    <meta property="og:description" content="Your daily companion for prayer, Quran and Sunnah. Discover Tasneem Premium." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#faf9f4" />
     <link rel="stylesheet" href="/css/styles.css" />
-    <title>Tasneem Premium | Plans and Web Checkout</title>
+    <title>Tasneem Premium — A little closer, every day</title>
   </head>
-  <body>
-    <a class="skip" href="#plans">Skip to plans</a>
-    <header class="site-header"><div class="shell header-inner">
-      <a class="brand" href="/" aria-label="Tasneem home"><img src="/assets/icon.png" width="40" height="40" alt="" /><span>Tasneem</span></a>
-      <a class="header-link" id="header-download" href="https://play.google.com/store/apps/details?id=com.jalaldevs.tasneem" target="_blank" rel="noopener noreferrer">Download App <span aria-hidden="true">↗</span></a>
-    </div></header>
+  <body id="top">
+    <a class="skip-link" href="#plans">Skip to plans</a>
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#top" aria-label="Tasneem home">
+          <img src="/favicon.svg" width="36" height="36" alt="" />
+          Tasneem<span class="brand-dot">.</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#athan">Athan</a>
+          <a href="#quran">Quran</a>
+          <a href="#sunnah">Sunnah</a>
+          <a class="nav-current" href="#plans">Premium
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M9.8 4.7Q10 3 10.8 3t1 1.7l1.1 4.1q.3 1.3 1.7 1.6l4.3 1.2q1.5.4 1.5 1.1t-1.6 1.1l-4.2 1.1q-1.4.4-1.7 1.8l-1.1 4q-.2 1.4-1.1 1.4t-1-1.4l-1.1-4Q8.3 15.4 7 15l-4-1.1q-1.4-.4-1.4-1.2t1.5-1.1l4-1.1Q8.3 10 8.6 8.8z M19 2v5 M16.5 4.5h5 M4 18v3 M2.5 19.5h3"/></svg>
+          </a>
+        </nav>
+        <button class="header-download" data-download="Download Tasneem" aria-haspopup="dialog">
+          Download app
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </button>
+      </div>
+    </header>
+
     <main>
-      <section id="plans" class="shell pricing" aria-labelledby="plans-title">
-        <div class="intro"><p class="kicker">TASNEEM PRICING</p><h1 id="plans-title">Choose your plan.</h1><p>Buy your subscription for the Tasneem app on iOS and Android.</p></div>
-        <div class="cards">
-          <article class="card">
-            <h2>Monthly</h2>
-            <div class="price-row"><span class="price" id="monthly-price">$2.99</span><span class="interval">USD / month</span></div>
-            <p class="plan-detail">Renews monthly. Cancel anytime.</p>
-            <button type="button" class="plan-button purchase" data-plan="monthly" aria-haspopup="dialog" hidden disabled>Choose monthly <span aria-hidden="true">→</span></button>
-          </article>
-          <article class="card highlighted">
-            <h2>Yearly</h2>
-            <div class="price-row"><span class="price" id="yearly-price">$21.99</span><span class="interval">USD / year</span></div>
-            <p class="plan-detail">Renews yearly. Cancel anytime.</p>
-            <button type="button" class="plan-button purchase" data-plan="annual" aria-haspopup="dialog" hidden disabled>Choose yearly <span aria-hidden="true">→</span></button>
-          </article>
+      <!-- PRICING/HERO SECTION -->
+      <section id="plans" class="shell pricing-section" aria-labelledby="plans-title">
+        <div class="intro">
+          <span class="eyebrow pill">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M9.8 4.7Q10 3 10.8 3t1 1.7l1.1 4.1q.3 1.3 1.7 1.6l4.3 1.2q1.5.4 1.5 1.1t-1.6 1.1l-4.2 1.1q-1.4.4-1.7 1.8l-1.1 4q-.2 1.4-1.1 1.4t-1-1.4l-1.1-4Q8.3 15.4 7 15l-4-1.1q-1.4-.4-1.4-1.2t1.5-1.1l4-1.1Q8.3 10 8.6 8.8z M19 2v5 M16.5 4.5h5 M4 18v3 M2.5 19.5h3"/></svg>
+            TASNEEM PREMIUM
+          </span>
+          <h1 id="plans-title">Athan, Quran and Sunnah<br/> <em>in One App</em></h1>
+          <p>A more meaningful daily routine starts here.<br/>Choose your plan, and make space for your faith.</p>
         </div>
-        <p class="price-note" id="price-note">Prices shown in USD. Local prices may vary.</p>
-        <section id="account" class="account" aria-labelledby="account-title" hidden>
-          <div>
-            <h2 id="account-title">Your Tasneem account</h2>
-            <p id="account-status" role="status">Checking your Tasneem account…</p>
+
+        <div class="pricing-layout">
+          <div class="plans-wrap">
+            <div class="plan-grid">
+              <!-- MONTHLY PLAN -->
+              <article class="plan-card">
+                <span class="plan-symbol">
+                  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </span>
+                <h2>Monthly</h2>
+                <p class="plan-subtitle">A small step. A beautiful beginning.</p>
+                <div class="price-row">
+                  <span class="price" id="monthly-price">$2.99</span>
+                  <span class="interval">USD / month</span>
+                </div>
+                <p class="billing-detail">Billed monthly. Cancel anytime.</p>
+                <div class="card-rule"></div>
+                <p class="includes">Your plan includes</p>
+                <ul>
+                  <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>Complete Premium access</li>
+                  <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>Athan, Quran &amp; Sunnah</li>
+                  <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>Available on iOS &amp; Android</li>
+                </ul>
+                <button class="plan-button" data-download="Monthly plan" aria-haspopup="dialog">
+                  Get monthly in the app
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M5 12H19M19 12L12 5M19 12L12 19"/></svg>
+                </button>
+              </article>
+
+              <!-- YEARLY PLAN -->
+              <article class="plan-card annual">
+                <div class="value-label">
+                  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M9.8 4.7Q10 3 10.8 3t1 1.7l1.1 4.1q.3 1.3 1.7 1.6l4.3 1.2q1.5.4 1.5 1.1t-1.6 1.1l-4.2 1.1q-1.4.4-1.7 1.8l-1.1 4q-.2 1.4-1.1 1.4t-1-1.4l-1.1-4Q8.3 15.4 7 15l-4-1.1q-1.4-.4-1.4-1.2t1.5-1.1l4-1.1Q8.3 10 8.6 8.8z M19 2v5 M16.5 4.5h5 M4 18v3 M2.5 19.5h3"/></svg>
+                  THE BETTER VALUE
+                </div>
+                <span class="plan-symbol">
+                  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M9.8 4.7Q10 3 10.8 3t1 1.7l1.1 4.1q.3 1.3 1.7 1.6l4.3 1.2q1.5.4 1.5 1.1t-1.6 1.1l-4.2 1.1q-1.4.4-1.7 1.8l-1.1 4q-.2 1.4-1.1 1.4t-1-1.4l-1.1-4Q8.3 15.4 7 15l-4-1.1q-1.4-.4-1.4-1.2t1.5-1.1l4-1.1Q8.3 10 8.6 8.8z M19 2v5 M16.5 4.5h5 M4 18v3 M2.5 19.5h3"/></svg>
+                </span>
+                <h2>Yearly</h2>
+                <p class="plan-subtitle">Build a habit that stays with you.</p>
+                <div class="price-row">
+                  <span class="price" id="yearly-price">$21.99</span>
+                  <span class="interval">USD / year</span>
+                </div>
+                <p class="billing-detail">Billed yearly. Cancel anytime.</p>
+                <div class="card-rule"></div>
+                <p class="includes">Everything in Monthly for a full year</p>
+                <ul>
+                  <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>Complete Premium access</li>
+                  <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>Athan, Quran &amp; Sunnah</li>
+                  <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>Available on iOS &amp; Android</li>
+                </ul>
+                <button class="plan-button" data-download="Yearly plan" aria-haspopup="dialog">
+                  Get yearly in the app
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M5 12H19M19 12L12 5M19 12L12 19"/></svg>
+                </button>
+              </article>
+            </div>
+            <div class="pricing-notes">
+              <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M8.5 11.5l2.5 2.5 4.5-5"/></svg> Simple plans. No long-term commitment.</span>
+              <p id="price-note">Prices shown in USD. Local prices may vary.</p>
+            </div>
           </div>
-          <div class="account-actions">
-            <button type="button" id="refresh-button" hidden>Refresh subscription</button>
-            <button type="button" id="logout-button" hidden>Sign out</button>
+
+          <!-- COURTYARD IMAGE PANEL -->
+          <div class="courtyard-panel">
+            <div class="courtyard-photo" role="img" aria-label="A peaceful mosque courtyard framed by a sandstone arch"></div>
+            <div class="image-shade"></div>
+            <div class="photo-caption">
+              <span>A MOMENT FOR WHAT MATTERS</span>
+              <p>More presence.<br/>More purpose.<br/><em>More peace.</em></p>
+              <span class="caption-line"></span>
+            </div>
+            <span class="photo-ornament">✧</span>
+          </div>
+        </div>
+
+        <div class="checkout-note" id="checkout-note">
+          <span class="status-dot"></span>
+          Subscribe directly in the app.
+          <span class="note-secondary">Web checkout is coming soon, in shaa Allah.</span>
+        </div>
+      </section>
+
+      <!-- FEATURE OVERVIEW -->
+      <section class="feature-overview shell">
+        <div class="section-intro">
+          <span class="eyebrow">FAITH, WOVEN INTO YOUR DAY</span>
+          <h2>One app. A more connected you.</h2>
+          <p>Thoughtfully made for the moments that bring you closer.</p>
+        </div>
+        <div class="overview-grid">
+          <!-- ATHAN CARD -->
+          <a href="#athan" class="overview-card">
+            <span class="feature-icon">
+              <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 18h20M4 22h16M7 18a5 5 0 0 1 10 0M12 9V2m-4 4 4-4 4 4M4 10l1.5 1.5m13 0L20 10"/></svg>
+            </span>
+            <h3>Athan</h3>
+            <p>Let every prayer find its place in your day.</p>
+            <span class="text-link">Explore Athan
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+            </span>
+          </a>
+          <!-- QURAN CARD -->
+          <a href="#quran" class="overview-card">
+            <span class="feature-icon">
+              <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+            </span>
+            <h3>Quran</h3>
+            <p>Read, reflect, and return to what matters.</p>
+            <span class="text-link">Explore Quran
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+            </span>
+          </a>
+          <!-- SUNNAH CARD -->
+          <a href="#sunnah" class="overview-card">
+            <span class="feature-icon">
+              <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 21 15 9M6 18v-6l8-8a4.95 4.95 0 0 1 7 7l-7 7H6m5-5h8"/></svg>
+            </span>
+            <h3>Sunnah</h3>
+            <p>Timeless guidance for a meaningful life.</p>
+            <span class="text-link">Explore Sunnah
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- FEATURE DETAILS -->
+      <div class="feature-details shell">
+        <!-- ATHAN DETAIL -->
+        <section class="feature-detail" id="athan">
+          <div class="detail-visual" aria-hidden="true">
+            <span class="detail-number">01</span>
+            <div class="visual-orbit">
+              <div class="orbit-inner">
+                <svg aria-hidden="true" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 18h20M4 22h16M7 18a5 5 0 0 1 10 0M12 9V2m-4 4 4-4 4 4M4 10l1.5 1.5m13 0L20 10"/></svg>
+              </div>
+              <span class="orbit-star">✧</span>
+            </div>
+            <span class="visual-label">Athan<span>YOUR DAILY COMPANION</span></span>
+          </div>
+          <div class="detail-copy">
+            <span class="eyebrow">MAKE TIME FOR PRAYER</span>
+            <h2>A gentle reminder.<br>A deeper connection.</h2>
+            <p>Stay connected to your daily prayers, wherever life takes you. Accurate prayer times and beautiful Adhan notifications help you make space for what matters.</p>
+            <ul>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>Prayer times tailored to your location</li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>Beautiful Adhan audio notifications</li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>Multiple authentic calculation methods</li>
+            </ul>
+            <button class="text-link" data-download="Discover Athan" aria-haspopup="dialog">Discover in the app
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
           </div>
         </section>
-        <dialog id="sign-in" aria-labelledby="login-title" aria-describedby="login-note">
-          <p class="kicker">TASNEEM PREMIUM</p>
-          <h2 id="login-title">Checkout</h2>
-          <p id="login-note">Use the same account you use in the Tasneem app so Premium unlocks there.</p>
-          <div class="providers"><div id="google-button"></div></div>
-          <p id="login-status" role="status"></p>
-          <form method="dialog"><button class="dismiss">Cancel</button></form>
-        </dialog>
-        <dialog id="checkout-terms" aria-labelledby="review-title">
-          <p class="kicker">TASNEEM PREMIUM</p>
-          <h2 id="review-title"></h2>
-          <p id="review-price"></p>
-          <p id="review-account"></p>
-          <p>The email you enter during payment is for billing and receipts only.</p>
-          <form method="dialog" class="confirmation-actions">
-            <button value="pay">Confirm account and continue</button>
-            <button value="switch">Switch account</button>
-            <button value="cancel">Cancel</button>
-          </form>
-        </dialog>
-        <div id="download" class="download" aria-label="Download Tasneem">
-          <span id="download-label">Download the Tasneem mobile app</span>
-          <div class="store-links">
-            <a href="https://apps.apple.com/us/app/tasneem/id6768175192" target="_blank" rel="noopener noreferrer">App Store <span aria-hidden="true">↗</span></a>
-            <a href="https://play.google.com/store/apps/details?id=com.jalaldevs.tasneem" target="_blank" rel="noopener noreferrer">Google Play <span aria-hidden="true">↗</span></a>
+
+        <!-- QURAN DETAIL -->
+        <section class="feature-detail" id="quran">
+          <div class="detail-visual" aria-hidden="true">
+            <span class="detail-number">02</span>
+            <div class="visual-orbit">
+              <div class="orbit-inner">
+                <svg aria-hidden="true" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>
+              </div>
+              <span class="orbit-star">✧</span>
+            </div>
+            <span class="visual-label">Quran<span>YOUR DAILY COMPANION</span></span>
           </div>
+          <div class="detail-copy">
+            <span class="eyebrow">KEEP THE QURAN CLOSE</span>
+            <h2>One verse at a time.<br>Every day.</h2>
+            <p>A beautiful, uncluttered space for your daily recitation. Read, reflect, and deepen your understanding with translations, tafsir, and tools that support your journey.</p>
+            <ul>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>Uthmani, Indopak, and more Arabic scripts</li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>Translations in multiple languages</li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>Bookmarks, reading goals, and recitation tracking</li>
+            </ul>
+            <button class="text-link" data-download="Discover Quran" aria-haspopup="dialog">Discover in the app
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- SUNNAH DETAIL -->
+        <section class="feature-detail" id="sunnah">
+          <div class="detail-visual" aria-hidden="true">
+            <span class="detail-number">03</span>
+            <div class="visual-orbit">
+              <div class="orbit-inner">
+                <svg aria-hidden="true" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 21 15 9M6 18v-6l8-8a4.95 4.95 0 0 1 7 7l-7 7H6m5-5h8"/></svg>
+              </div>
+              <span class="orbit-star">✧</span>
+            </div>
+            <span class="visual-label">Sunnah<span>YOUR DAILY COMPANION</span></span>
+          </div>
+          <div class="detail-copy">
+            <span class="eyebrow">GUIDANCE FOR EVERYDAY LIFE</span>
+            <h2>Timeless wisdom.<br>For your everyday.</h2>
+            <p>Explore trusted hadith collections and bring the Prophet's teachings into your routine. Discover guidance, save what resonates, and return to it whenever you need.</p>
+            <ul>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>Sahih al-Bukhari, Sahih Muslim, and more</li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>Search by topic, keyword, or narrator</li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>Personal collections and daily reminders</li>
+            </ul>
+            <button class="text-link" data-download="Discover Sunnah" aria-haspopup="dialog">Discover in the app
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- DOWNLOAD SECTION -->
+      <section class="download-section shell" id="download">
+        <div class="download-ornament">
+          <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </div>
-        <p class="price-note" id="checkout-note">Subscribe in the app. Web checkout is coming soon, in shaa Allah.</p>
+        <span class="eyebrow">YOUR JOURNEY STARTS HERE</span>
+        <h2>Make room for <em>what matters.</em></h2>
+        <p>Take Tasneem with you. Available on iOS and Android.</p>
+        <div class="store-links">
+          <a href="https://apps.apple.com/us/app/tasneem/id6768175192" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.1 12.6c0-2 1.6-3 1.7-3.1-1-1.5-2.5-1.7-3-1.7-1.3-.1-2.6.8-3.2.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.6 2.2-1.5 2.7-.4 6.7 1.1 8.9.7 1 1.5 2.1 2.6 2 1.1 0 1.5-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 1.9-1.1 2.6-2.1.8-1.2 1.2-2.3 1.2-2.4-.1 0-2.3-.9-2.3-3.8ZM15 6.4c.6-.8 1.1-1.8 1-2.9-1 .1-2.1.7-2.8 1.5-.6.7-1.1 1.8-1 2.8 1.1.1 2.2-.6 2.8-1.4Z"/></svg>
+            <span><small>Download on the</small>App Store</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.jalaldevs.tasneem" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3.5Q4 2 5.5 3l15 8.1q1.3.9 0 1.8l-15 8.1Q4 22 4 20.5ZM5 3l12 12M5 21 17 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span><small>GET IT ON</small>Google Play</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+        </div>
+        <a class="back-plans" href="#plans">Explore Premium plans
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </a>
       </section>
     </main>
-    <footer><div class="shell footer-inner">
-      <p>Tasneem by JalalDevs</p><nav aria-label="Legal">
-        <a href="/terms/">Terms of Service</a><a href="/privacy/">Privacy Policy</a>
-        <a href="mailto:tasneem.support@gmail.com">Support</a>
-      </nav>
-    </div></footer>
+
+    <footer class="shell">
+      <a href="#" class="brand footer-brand">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        Tasneem.
+      </a>
+      <p>Thoughtfully made by JalalDevs.</p>
+      <a href="mailto:tasneem.support@gmail.com">Get in touch
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+      </a>
+      <nav aria-label="Legal"><a href="/terms/">Terms of Service</a><a href="/privacy/">Privacy Policy</a></nav>
+      <span>© <span id="year"></span> Tasneem</span>
+    </footer>
+
+    <!-- DOWNLOAD DIALOG -->
+    <dialog id="download-dialog" class="download-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-desc">
+      <span class="dialog-icon">
+        <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+      </span>
+      <span class="eyebrow">TASNEEM PREMIUM</span>
+      <h2 id="dialog-title">Download Tasneem</h2>
+      <p id="dialog-desc">Download Tasneem and subscribe directly in the app. Use your Tasneem account to keep your journey connected.</p>
+      <p id="dialog-price" class="dialog-price" hidden></p>
+      <div class="store-links">
+        <a href="https://apps.apple.com/us/app/tasneem/id6768175192" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.1 12.6c0-2 1.6-3 1.7-3.1-1-1.5-2.5-1.7-3-1.7-1.3-.1-2.6.8-3.2.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.6 2.2-1.5 2.7-.4 6.7 1.1 8.9.7 1 1.5 2.1 2.6 2 1.1 0 1.5-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 1.9-1.1 2.6-2.1.8-1.2 1.2-2.3 1.2-2.4-.1 0-2.3-.9-2.3-3.8ZM15 6.4c.6-.8 1.1-1.8 1-2.9-1 .1-2.1.7-2.8 1.5-.6.7-1.1 1.8-1 2.8 1.1.1 2.2-.6 2.8-1.4Z"/></svg>
+          <span><small>Download on the</small>App Store</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=com.jalaldevs.tasneem" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3.5Q4 2 5.5 3l15 8.1q1.3.9 0 1.8l-15 8.1Q4 22 4 20.5ZM5 3l12 12M5 21 17 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span><small>GET IT ON</small>Google Play</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </a>
+      </div>
+      <p class="dialog-note">Web checkout is coming soon, in shaa Allah.</p>
+      <form method="dialog"><button class="close-dialog" aria-label="Close">×</button></form>
+    </dialog>
+
     <script type="module" src="/js/site.js"></script>
   </body>
 </html>

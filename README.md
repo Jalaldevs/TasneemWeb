@@ -2,7 +2,7 @@
 
 A compact, responsive pricing page for the Tasneem mobile app. The page leads with Monthly and Yearly cards. The USD reference prices of $2.99 per month and $21.99 per year were provided by the project owner.
 
-The site supports authenticated RevenueCat Web Billing checkout when the required web products and backend configuration are supplied. Without them, the reference prices, app links and legal pages remain available and web checkout stays disabled.
+The public page shows the plans and opens the App Store and Google Play links. Subscriptions are handled in the mobile app. The page makes no sign-in or billing requests. The server and offer tests are retained for future work. Setting billing environment variables alone will not enable checkout on this page.
 
 ## Run and verify
 
@@ -19,7 +19,7 @@ Open the local port printed by the server. `npm run dev` builds the site once an
 
 The browser tests check desktop and phone layouts, the confirmed reference prices, logo loading and legal pages. The API tests use mocked Spring responses to check account separation, checkout reservation, pending status and fail-closed behavior. Offer tests validate the live RevenueCat product mapping, cadence and trial wording.
 
-## Integration
+## Integration reference for future web checkout
 
 - `index.html`, `css/styles.css` and `js/site.js` contain the one-page interface.
 - `js/offers.js` accepts only configured monthly and annual RevenueCat web packages with the expected product, interval, currency and complete renewal price. Prices shown for checkout come from the identified customer's current offering. A 7-day free trial is displayed only when that offering returns it for that customer. The site rejects other trial durations so it does not advertise the wrong terms.
