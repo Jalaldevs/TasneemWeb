@@ -70,8 +70,8 @@ test('plans lead the Lovable page and store links fit desktop, tablet and phone 
       assert.equal(await logo.getAttribute('src'),await page.locator('link[rel="icon"]').getAttribute('href'))
       assert.deepEqual(await page.locator('.site-nav a').allTextContents(),['Athan','Quran','Sunnah'])
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-      assert.equal(await page.locator('.courtyard-panel').isVisible(),width > 1000)
-      assert.equal(requests.some(url => url.includes('tasneem-courtyard')),width > 1000)
+      assert.equal(await page.locator('.courtyard-panel').count(),0)
+      assert.equal(requests.some(url => url.includes('tasneem-courtyard')),false)
       for (const feature of ['athan','quran','sunnah']) {
         assert.equal(await page.locator('.site-nav a[href="#' + feature + '"]').count(),1)
         assert.ok(await page.locator('#' + feature + ' .detail-copy').isVisible())
