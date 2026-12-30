@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Conectar tasneem.store · Guía de publicación</title>
+  <style>
+    :root{color-scheme:light;--ink:#112b42;--teal:#086253;--muted:#526777;--line:#d8e2e4;--wash:#e6f4ee}
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--ink);background:#f4f6f7;font:16px/1.53 system-ui,sans-serif}
+    main{max-width:740px;margin:0 auto;padding:clamp(16px,4vw,36px) 16px}
+    header,footer,nav,.top,.value,.actions{display:flex;align-items:center;gap:12px}
+    header,footer,.top,.actions{justify-content:space-between}
+    header{margin:0 2px 24px}
+    header strong{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.4px}
+    img{border-radius:11px}
+    h1,h2{font-family:Georgia,serif;line-height:1.13;font-weight:500;letter-spacing:-.025em;margin:0}
+    h1{font-size:clamp(30px,5vw,41px)}
+    h2{font-size:clamp(25px,4.7vw,32px)}
+    p{margin:10px 0}
+    .lead{color:var(--muted);max-width:610px}
+    a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px;font-weight:600;overflow-wrap:anywhere}
+    button,.btn{font:inherit;font-weight:600;border:1px solid var(--line);border-radius:9px;padding:10px 15px;cursor:pointer;background:white;color:var(--ink);text-decoration:none}
+    button:hover,.btn:hover{border-color:var(--teal);background:var(--wash);color:var(--teal)}
+    :focus-visible{outline:3px solid #2279bc;outline-offset:3px}
+    .top{font-size:14px;color:var(--muted);margin:26px 0 8px;flex-wrap:wrap}
+    nav{gap:6px;margin-bottom:12px}
+    nav button{flex:1;min-width:0;padding:11px 2px;font-size:15px;background:transparent}
+    nav button[aria-current=step]{background:var(--ink);border-color:var(--ink);color:white}
+    nav button.done:not([aria-current]){background:var(--wash);color:var(--teal)}
+    article{border:1px solid var(--line);border-radius:18px;padding:clamp(16px,4vw,30px);background:white;box-shadow:0 8px 26px #112b4206}
+    .btn{display:inline-block;background:var(--teal);color:white;border-color:var(--teal);margin:16px 0 0}
+    ol,ul{padding-left:22px;margin:18px 0}
+    li{padding-left:3px;margin:10px 0}
+    .note{font-size:15px;background:#f3f6f8;padding:12px 15px;border-radius:10px;margin:16px 0}
+    .check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:15px;color:var(--teal);background:var(--wash);border-radius:10px;padding:14px;cursor:pointer}
+    input{accent-color:var(--teal);width:20px;height:20px;flex:none;margin:1px 0}
+    .row{padding:14px 0;border-top:1px solid var(--line)}
+    .row b{font-size:15px}
+    .row p{font-size:14px;color:var(--muted);margin-bottom:0}
+    .value{gap:8px;flex-wrap:wrap;margin-top:8px}
+    code{font:600 .94em/1.5 Consolas,monospace;overflow-wrap:anywhere;user-select:all}
+    .value code{font-size:16px;background:#f3f6f8;padding:7px 10px;border-radius:7px}
+    .small,.value button{color:var(--teal);font-size:14px;padding:7px 10px}
+    .actions{margin-top:16px}
+    .actions button:last-child{margin-left:auto;background:var(--ink);color:white}
+    .actions button:disabled{opacity:.5;pointer-events:none}
+    summary{color:var(--teal);font-weight:600;cursor:pointer}
+    details{font-size:15px;margin-top:16px}
+    footer{margin:17px 0;font-size:13px;color:var(--muted);flex-wrap:wrap}
+    footer button{font:inherit;padding:5px 0;border:0;background:transparent;text-decoration:underline}
+    #finish{color:var(--teal);font-size:16px;font-weight:600;margin:16px 0 0}
+    [hidden]{display:none!important}
+    @media(max-width:465px){nav button{font-size:13px}.top{font-size:13px}body{font-size:15px}.actions button{font-size:14px;padding:10px}.value code{font-size:14px}}
+    @media print{
+      body{background:white;font-size:11pt} main{max-width:none;padding:0}
+      nav,header button,.value button,.top,footer,.actions,details,header img{display:none!important}
+      article{box-shadow:none;padding:0;border:none}
+      section[hidden],section{display:block!important;break-inside:avoid;margin:20px 0}
+      h1{font-size:22pt}h2{font-size:17pt}.btn{padding:0;color:var(--teal);background:none;border:none}
+      .row{padding:6px 0}.note,.check{padding:6px 0}
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <strong><img alt="" width="36" height="36" src="../assets/icon.png">Tasneem</strong>
+    <button class="small" id="print" type="button">Imprimir guía</button>
+  </header>
+  <h1>tasneem.store ya está conectado</h1>
+  <p class="lead">El 29 de diciembre de 2026 comprobamos que <a href="https://tasneem.store/" target="_blank" rel="noopener">tasneem.store ↗</a> abre la web de Render con HTTPS. Usa esta guía para revisar los ajustes. Si coinciden, puedes dejarlos como están.</p>
+  <p>Vídeos para clientes · <a href="Namecheap-Render-ES.mp4" target="_blank" rel="noopener">Español</a> · <a href="Namecheap-Render-EN.mp4" target="_blank" rel="noopener">English</a></p>
+  <div class="top">
+    <span id="progress" role="status">0 de 3 pasos completados</span>
+    <span>Esta guía no cambia tu configuración.</span>
+  </div>
+  <nav aria-label="Pasos">
+    <button type="button" aria-controls="render">1. Render</button>
+    <button type="button" aria-controls="dns">2. DNS</button>
+    <button type="button" aria-controls="verify">3. Verificar</button>
+  </nav>
+  <article>
+    <section id="render">
+      <h2 tabindex="-1">Comprueba los dominios en Render</h2>
+      <a class="btn" target="_blank" rel="noopener" href="https://dashboard.render.com/">Abrir Render ↗</a>
+      <ol>
+        <li>Abre el servicio con la dirección <strong>tasneemweb.onrender.com</strong>. TasneemSpring es el backend de la app y se queda como está.</li>
+        <li>Entra en <strong>Settings → Custom Domains</strong>.</li>
+        <li>Busca este dominio. Ya está añadido y redirige a <strong>www.tasneem.store</strong>.
+          <div class="value"><code>tasneem.store</code><button type="button">Copiar</button></div>
+        </li>
+      </ol>
+      <p class="note">La dirección principal en Render es <strong>www.tasneem.store</strong>. Si ya está verificado, puedes ir al paso 3 y comprobar la web antes de tocar nada.</p>
+      <label class="check"><input type="checkbox">Veo tasneem.store en el servicio web correcto.</label>
+      <details>
+        <summary>¿Y si ya está en otro servicio?</summary>
+        <p>Comprueba en qué servicio está y qué página abre ahora. Mantén su configuración hasta saber a qué proyecto pertenece. Consulta la <a target="_blank" rel="noopener" href="https://render.com/docs/custom-domains">guía de dominios de Render</a>.</p>
+      </details>
+    </section>
+    <section id="dns">
+      <h2 tabindex="-1">Comprueba los dos registros web</h2>
+      <a class="btn" target="_blank" rel="noopener" href="https://ap.www.namecheap.com/">Abrir Namecheap ↗</a>
+      <p>En <strong>Domain List</strong>, busca tasneem.store. Entra en <strong>Manage → Advanced DNS → Host Records</strong>. Haz una captura antes de editar. Si el DNS ya se gestiona fuera de Namecheap, detente aquí.</p>
+      <div class="row">
+        <b>A Record &nbsp; · &nbsp; Host <code>@</code></b>
+        <div class="value"><code>216.24.57.1</code><button type="button">Copiar</button></div>
+        <p>Este registro lleva el dominio sin www a Render. El TTL guardado es Automatic.</p>
+      </div>
+      <div class="row">
+        <b>CNAME Record &nbsp; · &nbsp; Host <code>www</code></b>
+        <div class="value"><code>tasneemweb.onrender.com</code><button type="button">Copiar</button></div>
+        <p>El destino de www se guarda sin https:// ni barra final. El TTL es de 30 minutos.</p>
+      </div>
+      <p>Las dos filas ya están guardadas. Si restauras la configuración en el futuro, evita duplicarlas.</p>
+      <p class="note">Conserva <strong>Nameservers</strong>, el correo, los registros MX y TXT y los demás subdominios. Si encuentras un destino que no reconoces en @ o www, revísalo antes de cambiarlo.</p>
+      <label class="check"><input type="checkbox">He comprobado los dos destinos web.</label>
+      <details>
+        <summary>¿Dónde entra Cloudflare?</summary>
+        <p>El dominio usa servidores de Namecheap y se detectaron registros de reenvío de correo. Mover el DNS a Cloudflare ahora podría interrumpir ese servicio. Puedes valorarlo después de publicar. Consulta las instrucciones de <a href="https://render.com/docs/configure-namecheap-dns" target="_blank" rel="noopener">Render para Namecheap</a>.</p>
+      </details>
+    </section>
+    <section id="verify">
+      <h2 tabindex="-1">Comprueba que ya se puede visitar</h2>
+      <a class="btn" target="_blank" rel="noopener" href="https://dashboard.render.com/">Volver a Render ↗</a>
+      <p>En <strong>Settings → Custom Domains</strong>, pulsa <strong>Verify</strong> para los nombres pendientes. Espera al estado <strong>Verified</strong> y al certificado HTTPS válido.</p>
+      <ul>
+        <li>Abre <a href="https://tasneem.store/" target="_blank" rel="noopener">tasneem.store ↗</a> y <a href="https://www.tasneem.store/" target="_blank" rel="noopener">www.tasneem.store ↗</a>. Ambos deben terminar en la dirección con www, sin avisos de seguridad.</li>
+        <li>En tu teléfono, comprueba el logo, <strong>2,99 USD al mes</strong>, <strong>21,99 USD al año</strong>, App Store y Google Play.</li>
+        <li>Prueba <a href="https://tasneem.store/privacy/" target="_blank" rel="noopener">Privacidad ↗</a> y <a href="https://tasneem.store/terms/" target="_blank" rel="noopener">Términos ↗</a>.</li>
+        <li>En la <a href="https://tasneem.store/api/config" target="_blank" rel="noopener">configuración pública ↗</a>, busca <code>"billing":null</code>. En esta fase los usuarios se suscriben en la app.</li>
+      </ul>
+      <label class="check"><input type="checkbox">He abierto las dos direcciones y todo funciona.</label>
+      <p id="finish" role="status" hidden>Listo. Has confirmado la publicación de precios. El checkout web y Family Pack quedan para otra fase, in shaa Allah.</p>
+      <details>
+        <summary>Sigo viendo la página antigua o falla HTTPS</summary>
+        <p>Comprueba <a href="https://dns.google/resolve?name=tasneem.store&amp;type=A" target="_blank" rel="noopener">el registro A</a> y <a href="https://dns.google/resolve?name=www.tasneem.store&amp;type=CNAME" target="_blank" rel="noopener">el CNAME de www</a>. Busca <code>Answer</code> y compara <code>data</code> con el paso 2. Un punto al final del CNAME es normal.</p>
+        <p>Si aún aparecen los valores antiguos, revisa que guardaste y espera a que se actualicen. Si coinciden, revisa el certificado en Render. Para deshacer los cambios, solo restaura las filas web de la captura.</p>
+      </details>
+    </section>
+    <div class="actions">
+      <button id="back" type="button">Atrás</button>
+      <button id="next" type="button">Siguiente →</button>
+    </div>
+  </article>
+  <footer>
+    <span id="storage">Progreso guardado en este navegador.</span>
+    <button type="button" id="reset">Reiniciar guía</button>
+  </footer>
+</main>
+<script>
+  const find = id => document.getElementById(id)
+  const steps = [...document.querySelectorAll('article section')]
+  const tabs = [...document.querySelectorAll('nav button')]
+  const checks = steps.map(step => step.querySelector('input'))
+  const key = 'tasneem.domain.guide.v1'
+  let current = 0
+  const noStorage = () => { find('storage').textContent = 'El progreso solo se conserva en esta pestaña.' }
+  try {
+    const saved = JSON.parse(localStorage.getItem(key))
+    if (Number.isInteger(saved?.page) && steps[saved.page]) current = saved.page
+    checks.forEach((box,i) => { box.checked = saved?.checks?.[i] === true })
+  } catch { noStorage() }
+  function show(index, move = true) {
+    current = index
+    steps.forEach((step,i) => {
+      step.hidden = i !== index
+      tabs[i].classList.toggle('done',checks[i].checked)
+      if (i === index) tabs[i].setAttribute('aria-current','step')
+      else tabs[i].removeAttribute('aria-current')
+    })
+    const count = checks.filter(box => box.checked).length
+    find('progress').textContent = count + ' de 3 pasos completados'
+    find('finish').hidden = !checks[2].checked
+    find('back').disabled = index === 0
+    find('next').hidden = index === steps.length - 1
+    if (move) steps[index].querySelector('h2').focus()
+    try { localStorage.setItem(key,JSON.stringify({page:index,checks:checks.map(box => box.checked)})) }
+    catch { noStorage() }
+  }
+  tabs.forEach((tab,i) => tab.onclick = () => show(i))
+  checks.forEach(box => box.onchange = () => show(current,false))
+  find('back').onclick = () => show(Math.max(0,current - 1))
+  find('next').onclick = () => show(Math.min(steps.length - 1,current + 1))
+  find('print').onclick = () => window.print()
+  find('reset').onclick = () => {
+    checks.forEach(box => { box.checked = false })
+    document.querySelectorAll('details').forEach(el => { el.open = false })
+    show(0)
+  }
+  document.querySelectorAll('.value button').forEach(button => {
+    const code = button.previousElementSibling
+    button.setAttribute('aria-label','Copiar ' + code.textContent)
+    button.setAttribute('aria-live','polite')
+    button.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent)
+        button.textContent = 'Copiado'
+      } catch {
+        const range = document.createRange()
+        range.selectNodeContents(code)
+        const selection = window.getSelection()
+        selection.removeAllRanges()
+        selection.addRange(range)
+        button.textContent = 'Texto seleccionado. Usa Copiar'
+      }
+      setTimeout(() => { button.textContent = 'Copiar' },2500)
+    }
+  })
+  show(current,false)
+</script>
+</body>
+</html>

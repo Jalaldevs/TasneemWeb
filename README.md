@@ -1,5 +1,7 @@
 # Tasneem.store
 
+**[tasneem.store](https://tasneem.store/) is live.** It redirects to [www.tasneem.store](https://www.tasneem.store/). Namecheap manages DNS and the [Render service](https://tasneemweb.onrender.com/) serves the site and API. Checkout is disabled. See the [deployment checklist](docs/despliegue.md) and [three-step guide](docs/conectar-dominio.html) for the verified configuration, future payments and the planned Family Pack. The client tutorial is available in [English](docs/Namecheap-Render-EN.mp4) and [Spanish](docs/Namecheap-Render-ES.mp4).
+
 A compact, responsive pricing page for the Tasneem mobile app. The page leads with Monthly and Yearly cards. The USD reference prices of $2.99 per month and $21.99 per year were provided by the project owner.
 
 The public page shows the plans and opens the App Store and Google Play links. Subscriptions are handled in the mobile app. The page makes no sign-in or billing requests. The server and offer tests are retained for future work. Setting billing environment variables alone will not enable checkout on this page.
@@ -15,7 +17,22 @@ npm test
 npm run dev
 ```
 
-Open the local port printed by the server. `npm run dev` builds the site once and serves the production output. For deployment, use `npm run build` as the build command, `dist` as the output directory and `npm run preview` as the Node start command. Static hosting alone cannot serve the sign-in and checkout endpoints.
+Open the local port printed by the server. `npm run dev` builds the site once and serves the production output. For a full-site Render deployment, use `npm run build` as the build command and `npm run preview` as the start command.
+
+### Cloudflare Pages frontend with Render API
+
+This optional split deployment is independent of using Cloudflare as a DNS provider. Skip this section for the current full-site Render service. Before enabling billing there, check that `SITE_ORIGIN=https://www.tasneem.store` matches the current canonical address. The Pages example below assumes a future switch to the apex domain. Use an isolated test API and matching site origin for authenticated preview testing. Production rejects POST requests from a different origin.
+
+The static frontend can be deployed to Cloudflare Pages while the Node API remains on Render. The Pages Function in `functions/api/[[path]].js` forwards `/api/*` requests, including cookies, to the Render service. `public/_routes.json` limits Function invocations to API paths so static files are served directly by Pages.
+
+In Cloudflare Pages, connect this repository and set:
+
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Build environment variable: `NODE_VERSION=24`
+- Functions environment variable: `RENDER_API_ORIGIN=https://tasneemweb.onrender.com`
+
+Set `RENDER_API_ORIGIN` for both Production and Preview environments. Keep `SITE_ORIGIN=https://tasneem.store` on the Render service so its API accepts the browser's same-origin requests. Add the custom domain to the Pages project and follow Cloudflare's DNS instructions. After verifying the Pages site and its `/api/config` endpoint, remove the custom domains from Render; keep the Render service and its `onrender.com` hostname for API requests.
 
 The browser tests check desktop and phone layouts, the confirmed reference prices, logo loading and legal pages. The API tests use mocked Spring responses to check account separation, checkout reservation, pending status and fail-closed behavior. Offer tests validate the live RevenueCat product mapping, cadence and trial wording.
 
@@ -28,7 +45,7 @@ The browser tests check desktop and phone layouts, the confirmed reference price
 - Spring remains the owner of RevenueCat webhooks and the canonical `premium` entitlement. No webhook or second entitlement database was added to this website.
 - `scripts/render-legal.mjs` generates `/privacy/` and `/terms/` from the existing English legal source with copy updated for optional web billing.
 
-Set these environment variable names for deployment. Values belong in Replit Secrets or the hosting environment, never in the repository.
+Set these environment variable names for deployment. Values belong in the hosting environment, never in the repository.
 
 `SITE_ORIGIN`, `TASNEEM_API_BASE_URL`, `GOOGLE_WEB_CLIENT_ID`, `APPLE_SERVICE_ID`, `APPLE_REDIRECT_URI`, `RC_WEB_PUBLIC_KEY`, `RC_OFFERING_ID`, `RC_MONTHLY_PRODUCT_ID`, `RC_ANNUAL_PRODUCT_ID`, `ENABLE_LIVE_BILLING`.
 
