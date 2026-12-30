@@ -29,16 +29,16 @@ for (const [page, sections] of Object.entries(pages)) {
   }).join('\n')
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#faf9f4"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#f8faff"><link rel="icon" type="image/png" href="/assets/icon.png">
 <link rel="stylesheet" href="/css/styles.css"><title>${copy(page + '.title')}</title></head>
 <body><header class="site-header"><div class="shell header-inner">
-<a class="brand" href="/"><img src="/favicon.svg" width="36" height="36" alt="">Tasneem<span class="brand-dot">.</span></a>
+<a class="brand" href="/"><img src="/assets/icon.png" width="36" height="36" alt="">Tasneem<span class="brand-dot">.</span></a>
 <a class="header-download" href="/#plans">View plans</a></div></header>
 <main class="shell legal"><h1>${copy(page + '.title')}</h1><p>${copy(page + '.updated')}</p>
 <p>${copy(page + '.intro')}</p>${sectionHtml}</main>
 <footer class="shell"><p>Tasneem by JalalDevs</p><nav aria-label="Legal">
 <a href="/terms/">Terms of Service</a><a href="/privacy/">Privacy Policy</a>
-<a href="mailto:tasneem.support@gmail.com">Support</a></nav></footer></body></html>`
+</nav></footer></body></html>`
   mkdirSync(new URL('../' + page + '/', import.meta.url), { recursive: true })
   writeFileSync(new URL('../' + page + '/index.html', import.meta.url), html)
 }

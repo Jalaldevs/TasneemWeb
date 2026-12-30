@@ -16,10 +16,25 @@ for (const trigger of document.querySelectorAll('[data-download]')) {
   })
 }
 
-download.addEventListener('click', event => {
-  if (event.target !== download) return
-  const { left, right, top, bottom } = download.getBoundingClientRect()
-  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
-    download.close()
-  }
-})
+const preview = $('#screen-dialog')
+for (const trigger of document.querySelectorAll('.app-screen')) {
+  trigger.addEventListener('click', () => {
+    const source = trigger.querySelector('img')
+    const image = preview.querySelector('img')
+    image.alt = source.alt
+    image.src = source.src
+    $('#screen-title').textContent = trigger.dataset.title
+    preview.showModal()
+    preview.scrollTop = 0
+  })
+}
+
+for (const dialog of [download, preview]) {
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return
+    const { left, right, top, bottom } = dialog.getBoundingClientRect()
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+      dialog.close()
+    }
+  })
+}

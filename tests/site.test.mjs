@@ -65,15 +65,25 @@ test('plans lead the Lovable page and store links fit desktop, tablet and phone 
       assert.equal(await page.locator('#yearly-price').innerText(),'$21.99')
       assert.equal(await page.locator('.plan-card').count(),2)
       assert.equal(await page.getByText('Family Pack').count(),0)
-      assert.ok(await page.locator('.brand img').evaluate(img => img.complete && img.naturalWidth > 0))
+      const logo = page.locator('header .brand img')
+      assert.ok(await logo.evaluate(img => img.complete && img.naturalWidth === 1024))
+      assert.equal(await logo.getAttribute('src'),await page.locator('link[rel="icon"]').getAttribute('href'))
+      assert.deepEqual(await page.locator('.site-nav a').allTextContents(),['Athan','Quran','Sunnah'])
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
       assert.equal(await page.locator('.courtyard-panel').isVisible(),width > 1000)
       assert.equal(requests.some(url => url.includes('tasneem-courtyard')),width > 1000)
       for (const feature of ['athan','quran','sunnah']) {
         assert.equal(await page.locator('.site-nav a[href="#' + feature + '"]').count(),1)
-        assert.ok(await page.locator('.overview-card[href="#' + feature + '"]').isVisible())
-        assert.equal(await page.locator('#' + feature).count(),1)
+        assert.ok(await page.locator('#' + feature + ' .detail-copy').isVisible())
       }
+      const screens = page.locator('.detail-visual img')
+      assert.equal(await screens.count(),5)
+      const loaded = await screens.evaluateAll(images => Promise.all(images.map(async img => {
+        img.loading = 'eager'
+        await img.decode()
+        return img.naturalWidth === 740 && img.naturalHeight === 1600 && img.clientWidth > 0
+      })))
+      assert.ok(loaded.every(Boolean))
       assert.equal(await page.locator('.site-nav').isVisible(),width > 600)
       const month = await page.locator('#monthly-price').boundingBox()
       const year = await page.locator('#yearly-price').boundingBox()
@@ -91,6 +101,46 @@ test('plans lead the Lovable page and store links fit desktop, tablet and phone 
       assert.equal(await dialog.isVisible(),false)
       assert.equal(requests.some(url => url.startsWith('/api/')),false)
       assert.deepEqual(errors,[])
+      await page.close()
+    }
+  } finally { await browser.close() }
+})
+
+test('all five app screenshots open in place and return focus to the correct feature', async () => {
+  const browser = await chromium.launch({executablePath})
+  try {
+    for (const viewport of [{width:1366,height:800},{width:320,height:640},{width:844,height:390}]) {
+      const page = await browser.newPage({viewport,reducedMotion:'reduce'})
+      await page.goto(origin)
+      for (const [feature,labels] of Object.entries({
+        athan:['Prayer times'], quran:['Translation','Mushaf'], sunnah:['Hadith','Search']
+      })) {
+        const buttons = page.locator('#' + feature + ' .app-screen')
+        assert.equal(await buttons.count(),labels.length)
+        for (const [index,label] of labels.entries()) {
+          const button = buttons.nth(index)
+          await button.click()
+          const preview = page.getByRole('dialog',{name:label})
+          assert.ok(await preview.isVisible())
+          assert.equal(await preview.locator('img').evaluate(img => img.src),await button.locator('img').evaluate(img => img.src))
+          const thumbnail = await button.locator('img').boundingBox()
+          assert.ok(await preview.locator('img').evaluate(async (img,thumbnailWidth) => {
+            await img.decode()
+            const rect = img.getBoundingClientRect()
+            return rect.width > thumbnailWidth && rect.left >= 0 && rect.top >= 0 &&
+              rect.right <= innerWidth && (innerHeight < 636 || rect.bottom <= innerHeight)
+          },thumbnail.width))
+          if (viewport.height < 636) {
+            await preview.evaluate(el => { el.scrollTop = el.scrollHeight })
+            assert.ok(await preview.locator('img').evaluate(img => img.getBoundingClientRect().bottom <= innerHeight))
+            assert.ok(await preview.getByRole('button').evaluate(btn => btn.getBoundingClientRect().top >= 0))
+          }
+          if (index) await page.keyboard.press('Escape')
+          else await preview.getByRole('button',{name:'Close screenshot'}).click()
+          assert.equal(await preview.isVisible(),false)
+          assert.ok(await button.evaluate(el => el === document.activeElement))
+        }
+      }
       await page.close()
     }
   } finally { await browser.close() }
@@ -130,12 +180,16 @@ test('all calls to action open the correct app download dialog without starting 
     await page.locator('header .brand').click()
     await page.waitForURL(origin + '/#top')
     assert.deepEqual(external,[])
+    assert.deepEqual(await page.locator('footer nav a').allTextContents(),['Terms of Service','Privacy Policy'])
+    assert.equal(await page.locator('footer a[href^="mailto:"]').count(),0)
     for (const legal of ['privacy','terms']) {
       const response = await page.goto(origin + '/' + legal + '/')
       assert.equal(response.status(),200)
       assert.match(await page.locator('h1').innerText(),/Tasneem/)
-      assert.equal(await page.locator('.brand img').evaluate(img=>img.naturalWidth>0),true)
+      assert.equal(await page.locator('header .brand img').evaluate(img=>img.naturalWidth === 1024),true)
       assert.doesNotMatch(await page.locator('main').innerText(),/Family Pack/i)
+      assert.deepEqual(await page.locator('footer nav a').allTextContents(),['Terms of Service','Privacy Policy'])
+      assert.equal(await page.locator('main a[href="mailto:tasneem.support@gmail.com"]').count(),1)
     }
   } finally { await browser.close() }
 })
