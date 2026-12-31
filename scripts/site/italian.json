@@ -57,7 +57,7 @@
   "privacy.paymentsBody": "Tasneem usa RevenueCat per gli abbonamenti web e mobili. Quando disponibile, RevenueCat Web Billing elaborerà i pagamenti tramite Stripe. Apple e Google elaborano gli acquisti nei rispettivi store. Tasneem conserva lo stato dell’abbonamento senza salvare i dati della carta.",
   "terms.premiumBody": "Premium mensile e annuale sono acquistabili nell’app Tasneem e, quando disponibile, sul sito. Prima dell’accesso i prezzi in USD sono indicativi. Prima del pagamento web vedrai prezzo effettivo, eventuale prova e condizioni di rinnovo. App Store e Google Play mostrano il prezzo locale finale prima dell’acquisto in-app.",
   "terms.billingBody": "Gestisci l’abbonamento web nel portale clienti RevenueCat dal tuo account o dall’email di fatturazione. Apple gestisce gli acquisti App Store e Google quelli Google Play. Per evitare un altro addebito disattiva il rinnovo automatico presso il fornitore originale prima del prossimo rinnovo. Eliminare l’account Tasneem non annulla l’abbonamento.",
-  "privacy.updated": "Ultimo aggiornamento: 28 dicembre 2026",
+  "privacy.updated": "Ultimo aggiornamento: 31 dicembre 2026",
   "terms.updated": "Ultimo aggiornamento: 28 dicembre 2026",
   "privacy.paymentsPolicies": "I fornitori di servizi di pagamento e abbonamento pubblicano le proprie informative sulla privacy.",
   "privacy.deleteBody": "Puoi eliminare il tuo account dal profilo nell’app. Verranno rimossi il profilo salvato e i contenuti sincronizzati. Per evitare un altro addebito, disattiva separatamente il rinnovo automatico presso il fornitore che ti ha addebitato l’abbonamento.",

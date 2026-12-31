@@ -57,7 +57,7 @@
   "privacy.paymentsBody": "Tasneem spravuje predplatné v aplikácii a na webe cez RevenueCat. Keď budú webové platby dostupné, RevenueCat Web Billing ich spracuje cez Stripe. Apple a Google spracúvajú nákupy vo svojich obchodoch. Tasneem ukladá stav predplatného bez údajov o karte.",
   "terms.premiumBody": "Mesačné a ročné Premium kúpite v aplikácii a po sprístupnení aj na webe. Ceny v USD pred prihlásením sú orientačné. Pred platbou na webe uvidíte presnú cenu, prípadnú skúšobnú dobu a podmienky obnovenia. App Store a Google Play zobrazia konečnú miestnu cenu pred nákupom.",
   "terms.billingBody": "Webové predplatné spravujte na portáli RevenueCat cez odkaz v účte alebo fakturačnom e-maile. Nákupy App Store spravuje Apple a nákupy Google Play spoločnosť Google. Ďalšej platbe predídete vypnutím automatického obnovenia u pôvodného poskytovateľa pred ďalším obnovením. Odstránenie účtu Tasneem neruší predplatné.",
-  "privacy.updated": "Naposledy aktualizované: 28. decembra 2026",
+  "privacy.updated": "Naposledy aktualizované: 31. decembra 2026",
   "terms.updated": "Naposledy aktualizované: 28. decembra 2026",
   "privacy.paymentsPolicies": "Poskytovatelia platobných služieb a predplatného zverejňujú vlastné zásady ochrany osobných údajov.",
   "privacy.deleteBody": "Účet môžete odstrániť vo svojom profile v aplikácii. Tým sa odstráni uložený profil aj synchronizovaný obsah. Aby vám nebol účtovaný ďalší poplatok, zrušte automatické obnovenie samostatne u poskytovateľa, ktorý vám predplatné účtoval.",

@@ -57,7 +57,7 @@
   "privacy.paymentsBody": "Tasneem verwaltet App- und Webabos mit RevenueCat. Wenn verfügbar, wickelt RevenueCat Web Billing Webzahlungen über Stripe ab. Apple und Google verarbeiten Käufe in ihren Stores. Tasneem speichert den Abostatus, jedoch keine Kartendaten.",
   "terms.premiumBody": "Premium gibt es monatlich und jährlich in der App und, sobald verfügbar, auf dieser Website. Vor der Anmeldung sind USD-Preise Richtwerte. Vor der Onlinezahlung siehst du den aktuellen Preis, eine mögliche Testphase und die Verlängerungsbedingungen. App Store und Google Play zeigen vor dem In-App-Kauf den lokalen Endpreis.",
   "terms.billingBody": "Verwalte dein Webabo im RevenueCat-Kundenportal über dein Konto oder die Rechnungs-E-Mail. Apple verwaltet App-Store-Käufe, Google die Käufe bei Google Play. Um weitere Abbuchungen zu vermeiden, deaktiviere die automatische Verlängerung beim ursprünglichen Anbieter vor dem nächsten Termin. Das Löschen deines Tasneem-Kontos beendet das Abo nicht.",
-  "privacy.updated": "Zuletzt aktualisiert: 28. Dezember 2026",
+  "privacy.updated": "Zuletzt aktualisiert: 31. Dezember 2026",
   "terms.updated": "Zuletzt aktualisiert: 28. Dezember 2026",
   "privacy.paymentsPolicies": "Zahlungs- und Abodienstleister veröffentlichen eigene Datenschutzerklärungen.",
   "privacy.deleteBody": "Du kannst dein Konto über dein Profil in der App löschen. Damit werden dein gespeichertes Profil und synchronisierte Inhalte entfernt. Um eine weitere Abbuchung zu vermeiden, deaktiviere die automatische Verlängerung separat bei dem Anbieter, der dein Abo abgerechnet hat.",

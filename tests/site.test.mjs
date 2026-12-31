@@ -315,6 +315,11 @@ test('all 32 languages have working pricing, privacy and terms pages on a narrow
         },base + path)
         assert.doesNotMatch(body,/\{\{|\}\}|Premium Daily Reminders/)
         assert.ok(body.includes(copy[key]),base + path + ' ' + key)
+        if (path === 'privacy/') {
+          assert.ok(body.includes('https://www.googleapis.com/auth/calendar.calendarlist.readonly'),base)
+          assert.ok(body.includes('https://www.googleapis.com/auth/calendar.events'),base)
+          assert.doesNotMatch(body,/auth\/calendar\.readonly/,base)
+        }
         if (!path) {
           const price = await page.evaluate(() => {
             document.querySelector('.plan-button').click()

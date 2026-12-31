@@ -57,7 +57,7 @@
   "privacy.paymentsBody": "Tasneem bruker RevenueCat til å administrere abonnementer på mobil og nett. Når nettbetaling tilbys, behandler RevenueCat Web Billing betalingene via Stripe. Apple og Google behandler kjøp i sine butikker. Tasneem lagrer abonnementsstatus uten kortopplysninger.",
   "terms.premiumBody": "Premium kan kjøpes per måned eller år i appen og på nettet når det blir tilgjengelig. Prisene i USD før innlogging er veiledende. Før nettbetaling ser du nøyaktig pris, eventuell prøveperiode og fornyelsesvilkår. App Store og Google Play viser endelig lokal pris før kjøp i appen.",
   "terms.billingBody": "Administrer nettabonnementet i RevenueCats kundeportal via kontoen eller fakturaen på e-post. Apple håndterer App Store-kjøp og Google kjøp på Google Play. Slå av automatisk fornyelse hos den opprinnelige leverandøren før neste fornyelse for å unngå ny belastning. Sletting av Tasneem-kontoen avslutter ikke abonnementet.",
-  "privacy.updated": "Sist oppdatert: 28. desember 2026",
+  "privacy.updated": "Sist oppdatert: 31. desember 2026",
   "terms.updated": "Sist oppdatert: 28. desember 2026",
   "privacy.paymentsPolicies": "Leverandører av betalings- og abonnementstjenester publiserer egne personvernerklæringer.",
   "privacy.deleteBody": "Du kan slette kontoen din fra profilen i appen. Da slettes den lagrede profilen og synkronisert innhold. For å unngå en ny belastning må du slå av automatisk fornyelse separat hos leverandøren som tok betalt for abonnementet.",

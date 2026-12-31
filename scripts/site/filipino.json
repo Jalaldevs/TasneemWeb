@@ -57,7 +57,7 @@
   "privacy.paymentsBody": "Gumagamit ang Tasneem ng RevenueCat para sa mga subscription sa app at web. Kapag available na, ipoproseso ng RevenueCat Web Billing ang bayad sa pamamagitan ng Stripe. Apple at Google ang nagpoproseso ng mga pagbili sa kani-kanilang tindahan. Status ng subscription ang itinatago ng Tasneem, hindi ang detalye ng card.",
   "terms.premiumBody": "Mabibili ang buwanan at taunang Premium sa app at sa website kapag available na. Gabay lang ang presyo sa USD bago mag-sign in. Makikita ang aktuwal na presyo, pagsubok kung kwalipikado at kundisyon ng pag-renew bago magbayad sa web. Ipinapakita ng App Store at Google Play ang huling lokal na presyo bago bumili sa app.",
   "terms.billingBody": "Pamahalaan ang web subscription sa portal ng RevenueCat gamit ang link sa account o email ng pagsingil. Apple ang namamahala sa App Store at Google sa Google Play. Kanselahin ang awtomatikong pag-renew sa orihinal na tagasingil bago ang susunod na renewal para maiwasan ang panibagong singil. Hindi kinakansela ng pagbura ng Tasneem account ang subscription.",
-  "privacy.updated": "Huling na-update: Disyembre 28, 2026",
+  "privacy.updated": "Huling na-update: Disyembre 31, 2026",
   "terms.updated": "Huling na-update: Disyembre 28, 2026",
   "privacy.paymentsPolicies": "May sariling mga patakaran sa privacy na inilalathala ang mga tagapagbigay ng serbisyo sa pagbabayad at subscription.",
   "privacy.deleteBody": "Maaari mong burahin ang iyong account mula sa profile mo sa app. Mabubura ang naka-save na profile at naka-sync na nilalaman. Para maiwasan ang susunod na singil, hiwalay na kanselahin ang awtomatikong pag-renew sa serbisyong unang naningil sa iyo.",

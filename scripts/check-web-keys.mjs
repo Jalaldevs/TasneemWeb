@@ -7,6 +7,18 @@ const dir = 'scripts/web';
 const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json'));
 const problems = [];
 
+function checkCalendarScopes(file, data) {
+  const notice = data['privacy.calendarBody1'] || '';
+  for (const scope of ['calendar.calendarlist.readonly', 'calendar.events']) {
+    if (!notice.includes('https://www.googleapis.com/auth/' + scope)) {
+      problems.push(`${file}: missing ${scope} scope`);
+    }
+  }
+}
+
+checkCalendarScopes('english', JSON.parse(fs.readFileSync('locales/english.json', 'utf8')));
+checkCalendarScopes('arabic', JSON.parse(fs.readFileSync('scripts/web-strings.json', 'utf8')).arabic);
+
 for (const file of files) {
   const data = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
   const keys = Object.keys(data);
@@ -17,9 +29,7 @@ for (const file of files) {
   if (missing.length || extra.length || empty.length) {
     problems.push(`${file}: missing=${missing.length} extra=${extra.length} empty=${empty.length}`);
   }
-  if (data['privacy.calendarBody1'] && !data['privacy.calendarBody1'].includes('calendar.readonly')) {
-    problems.push(`${file}: missing calendar.readonly scope`);
-  }
+  checkCalendarScopes(file, data);
 }
 
 console.log(`web files: ${files.length}`);

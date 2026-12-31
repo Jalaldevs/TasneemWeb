@@ -57,7 +57,7 @@
   "privacy.paymentsBody": "Tasneem usa a RevenueCat para gerir assinaturas no app e no site. Quando disponível, o RevenueCat Web Billing processará pagamentos via Stripe. Apple e Google processam as compras das respectivas lojas. Tasneem guarda o status da assinatura sem armazenar dados do cartão.",
   "terms.premiumBody": "Assine o Premium mensal ou anual pelo app Tasneem e, quando disponível, pelo site. Antes de entrar, os preços em USD são de referência. Antes de pagar pelo site, você verá o valor exato, o teste disponível para você e os termos de renovação. App Store e Google Play mostram o preço local final antes da compra no app.",
   "terms.billingBody": "Gerencie a assinatura web no portal da RevenueCat pelo link na conta ou no e-mail de cobrança. A Apple gerencia compras da App Store e o Google as do Google Play. Para evitar outra cobrança, desative a renovação automática com o provedor original antes da próxima renovação. Excluir a conta Tasneem não cancela a assinatura.",
-  "privacy.updated": "Última atualização: 28 de dezembro de 2026",
+  "privacy.updated": "Última atualização: 31 de dezembro de 2026",
   "terms.updated": "Última atualização: 28 de dezembro de 2026",
   "privacy.paymentsPolicies": "Os provedores de pagamentos e assinaturas publicam suas próprias políticas de privacidade.",
   "privacy.deleteBody": "Você pode excluir sua conta pelo perfil no app. Isso remove o perfil salvo e o conteúdo sincronizado. Para evitar outra cobrança, cancele a renovação automática separadamente com o provedor que cobrou a assinatura.",

@@ -57,7 +57,7 @@
   "privacy.paymentsBody": "Tasneem usa RevenueCat para gestionar suscripciones en la app y en la web. Cuando se habilite el pago web, RevenueCat Web Billing procesará los pagos mediante Stripe. Apple y Google procesan las compras de sus tiendas. Tasneem guarda el estado de la suscripción sin almacenar los datos de tu tarjeta.",
   "terms.premiumBody": "Puedes contratar Premium mensual o anual en la app de Tasneem y, cuando esté disponible, en esta web. Antes de iniciar sesión se muestran precios de referencia en USD. Antes de pagar en la web verás el precio exacto, la prueba que te corresponda y las condiciones de renovación. App Store y Google Play muestran el precio local definitivo antes de comprar en la app.",
   "terms.billingBody": "Gestiona tu suscripción web en el portal de clientes de RevenueCat desde tu cuenta o el correo de facturación. Gestiona las compras de App Store con Apple y las de Google Play con Google. Cancela la renovación automática con el proveedor original antes de la próxima renovación para evitar otro cargo. Eliminar tu cuenta de Tasneem no cancela tu suscripción.",
-  "privacy.updated": "Última actualización: 28 de diciembre de 2026",
+  "privacy.updated": "Última actualización: 31 de diciembre de 2026",
   "terms.updated": "Última actualización: 28 de diciembre de 2026",
   "privacy.paymentsPolicies": "Los proveedores de pagos y suscripciones publican sus propias políticas de privacidad.",
   "privacy.deleteBody": "Puedes eliminar tu cuenta desde tu perfil en la app. Se borrarán tu perfil guardado y el contenido sincronizado. Para evitar otro cobro, cancela por separado la renovación automática con el proveedor que te facturó la suscripción.",

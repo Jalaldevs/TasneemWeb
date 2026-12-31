@@ -57,7 +57,7 @@
   "privacy.paymentsBody": "Tasneem folosește RevenueCat pentru abonamentele mobile și web. Când va fi disponibil, RevenueCat Web Billing va procesa plățile prin Stripe. Apple și Google procesează achizițiile din magazinele proprii. Tasneem păstrează starea abonamentului fără datele cardului.",
   "terms.premiumBody": "Premium lunar și anual se pot cumpăra în aplicație și, când va fi posibil, pe site. Înainte de autentificare prețurile în USD sunt orientative. Înainte de plata online vezi prețul exact, perioada de probă disponibilă și condițiile de reînnoire. App Store și Google Play afișează prețul local final înainte de achiziție.",
   "terms.billingBody": "Gestionează abonamentul web pe portalul RevenueCat prin linkul din cont sau e-mailul de facturare. Apple gestionează achizițiile App Store, iar Google pe cele Google Play. Pentru a evita o nouă taxă, dezactivează reînnoirea automată la furnizorul inițial înainte de următoarea reînnoire. Ștergerea contului Tasneem nu anulează abonamentul.",
-  "privacy.updated": "Ultima actualizare: 28 decembrie 2026",
+  "privacy.updated": "Ultima actualizare: 31 decembrie 2026",
   "terms.updated": "Ultima actualizare: 28 decembrie 2026",
   "privacy.paymentsPolicies": "Furnizorii de servicii de plată și abonamente își publică propriile politici de confidențialitate.",
   "privacy.deleteBody": "Îți poți șterge contul din profilul tău din aplicație. Profilul salvat și conținutul sincronizat vor fi șterse. Pentru a evita o nouă plată, anulează separat reînnoirea automată la furnizorul care ți-a facturat abonamentul.",

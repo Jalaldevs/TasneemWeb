@@ -57,7 +57,7 @@
   "privacy.paymentsBody": "Tasneem 通过 RevenueCat 管理应用和网页订阅。网页支付开放后，RevenueCat Web Billing 将通过 Stripe 处理付款。Apple 和 Google 各自处理其商店内的购买。Tasneem 仅保存订阅状态，不保存银行卡信息。",
   "terms.premiumBody": "可在 Tasneem 应用内购买月度和年度高级订阅，网站开通后也可在线购买。登录前的美元价格仅供参考。网页付款前会显示实际价格、适用的试用期及续订条款。App Store 和 Google Play 会在应用内购买前显示当地最终价格。",
   "terms.billingBody": "可通过账户或账单邮件中的链接进入 RevenueCat 客户门户管理网页订阅。App Store 购买由 Apple 管理，Google Play 购买由 Google 管理。如需避免再次扣款，请在下次续订前通过原付款平台取消自动续订。删除 Tasneem 账户不会取消订阅。",
-  "privacy.updated": "最近更新：2026年12月28日",
+  "privacy.updated": "最近更新：2026年12月31日",
   "terms.updated": "最近更新：2026年12月28日",
   "privacy.paymentsPolicies": "支付和订阅服务提供商会各自发布隐私政策。",
   "privacy.deleteBody": "您可以在应用的个人资料中删除账号。已保存的个人资料和已同步的内容也会被删除。为避免再次扣费，请另行通过原计费服务商取消自动续订。",

@@ -57,7 +57,7 @@
   "privacy.paymentsBody": "Tasneem hallinnoi mobiili- ja verkkotilauksia RevenueCatilla. Verkkomaksujen tullessa käyttöön RevenueCat Web Billing käsittelee ne Stripen kautta. Apple ja Google käsittelevät omien kauppojensa ostot. Tasneem tallentaa tilauksen tilan tallentamatta korttitietoja.",
   "terms.premiumBody": "Kuukausi- ja vuositilaukset voi ostaa sovelluksessa ja myöhemmin sivustolla. Ennen kirjautumista näkyvät dollarihinnat ovat viitteellisiä. Tarkka hinta, mahdollinen kokeilu ja uusimisehdot näkyvät ennen verkkomaksua. App Store ja Google Play näyttävät lopullisen paikallisen hinnan ennen ostoa.",
   "terms.billingBody": "Hallitse verkkotilausta RevenueCatin asiakasportaalissa tilin tai laskutusviestin linkistä. Apple hallinnoi App Store -ostoja ja Google Google Play -ostoja. Estä uusi veloitus poistamalla automaattinen uusiminen käytöstä alkuperäisellä palveluntarjoajalla ennen seuraavaa uusimista. Tasneem-tilin poistaminen ei peru tilausta.",
-  "privacy.updated": "Päivitetty viimeksi: 28. joulukuuta 2026",
+  "privacy.updated": "Päivitetty viimeksi: 31. joulukuuta 2026",
   "terms.updated": "Päivitetty viimeksi: 28. joulukuuta 2026",
   "privacy.paymentsPolicies": "Maksu- ja tilauspalvelujen tarjoajat julkaisevat omat tietosuojaselosteensa.",
   "privacy.deleteBody": "Voit poistaa tilisi sovelluksen profiilista. Samalla tallennettu profiili ja synkronoitu sisältö poistetaan. Estä uusi veloitus poistamalla automaattinen uusiminen erikseen käytöstä alkuperäisen laskuttajan palvelussa.",

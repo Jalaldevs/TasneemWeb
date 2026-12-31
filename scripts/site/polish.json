@@ -57,7 +57,7 @@
   "privacy.paymentsBody": "Tasneem zarządza subskrypcjami w aplikacji i witrynie przez RevenueCat. Po uruchomieniu płatności internetowych RevenueCat Web Billing obsłuży je przez Stripe. Apple i Google przetwarzają zakupy w swoich sklepach. Tasneem zapisuje status subskrypcji bez danych karty.",
   "terms.premiumBody": "Miesięczny lub roczny Premium kupisz w aplikacji i, gdy będzie to możliwe, na stronie. Przed logowaniem ceny w USD są orientacyjne. Przed płatnością online zobaczysz dokładną cenę, dostępny okres próbny i zasady odnowienia. App Store i Google Play pokazują końcową lokalną cenę przed zakupem w aplikacji.",
   "terms.billingBody": "Zarządzaj subskrypcją internetową w portalu RevenueCat z konta lub wiadomości o płatności. Zakupami App Store zarządza Apple, a Google Play firma Google. Aby uniknąć opłaty, wyłącz automatyczne odnawianie u pierwotnego dostawcy przed kolejnym odnowieniem. Usunięcie konta Tasneem nie anuluje subskrypcji.",
-  "privacy.updated": "Ostatnia aktualizacja: 28 grudnia 2026",
+  "privacy.updated": "Ostatnia aktualizacja: 31 grudnia 2026",
   "terms.updated": "Ostatnia aktualizacja: 28 grudnia 2026",
   "privacy.paymentsPolicies": "Dostawcy usług płatniczych i subskrypcyjnych publikują własne polityki prywatności.",
   "privacy.deleteBody": "Możesz usunąć konto w swoim profilu w aplikacji. Spowoduje to usunięcie zapisanego profilu i zsynchronizowanych treści. Aby uniknąć kolejnej opłaty, osobno wyłącz automatyczne odnawianie u dostawcy, który pobrał opłatę za subskrypcję.",

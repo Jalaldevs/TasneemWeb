@@ -57,7 +57,7 @@
   "privacy.paymentsBody": "Tasneem mobil ve web aboneliklerini RevenueCat ile yönetir. Kullanıma açıldığında RevenueCat Web Billing ödemeleri Stripe üzerinden işler. Apple ve Google kendi mağazalarındaki ödemeleri işler. Tasneem abonelik durumunuzu saklar, kart bilgilerinizi saklamaz.",
   "terms.premiumBody": "Aylık ve yıllık Premium, Tasneem uygulamasından ve kullanıma açıldığında siteden alınabilir. Giriş öncesi USD fiyatları bilgi amaçlıdır. Web ödemesinden önce güncel tutar, varsa deneme hakkı ve yenileme şartları gösterilir. App Store ve Google Play uygulama içi alımdan önce nihai yerel fiyatı gösterir.",
   "terms.billingBody": "Web aboneliğinizi hesabınızdan veya fatura e-postasından ulaşacağınız RevenueCat müşteri portalında yönetin. App Store alımlarını Apple, Google Play alımlarını Google yönetir. Tekrar ücret alınmaması için sonraki yenilemeden önce ilk ödeme sağlayıcınızdan otomatik yenilemeyi kapatın. Tasneem hesabınızı silmek aboneliği iptal etmez.",
-  "privacy.updated": "Son güncelleme: 28 Aralık 2026",
+  "privacy.updated": "Son güncelleme: 31 Aralık 2026",
   "terms.updated": "Son güncelleme: 28 Aralık 2026",
   "privacy.paymentsPolicies": "Ödeme ve abonelik hizmeti sağlayıcıları kendi gizlilik politikalarını yayımlar.",
   "privacy.deleteBody": "Hesabınızı uygulamadaki profilinizden silebilirsiniz. Bu işlem kayıtlı profilinizi ve eşitlenen içerikleri siler. Tekrar ücret alınmasını önlemek için otomatik yenilemeyi ilk ödemeyi alan sağlayıcı üzerinden ayrıca iptal edin.",
