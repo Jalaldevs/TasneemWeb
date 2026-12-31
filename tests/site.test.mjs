@@ -262,6 +262,28 @@ test('same account owns checkout, redirect alone grants nothing, errors fail clo
   state['1'] = false
 })
 
+test('sitemap is served as XML with absolute public page URLs', async () => {
+  const response = await request('/sitemap.xml')
+  assert.equal(response.status,200)
+  assert.match(response.headers.get('content-type'),/^application\/xml;\s*charset=utf-8/i)
+
+  const sitemap = await response.text()
+  assert.match(sitemap,/^<\?xml version="1\.0" encoding="UTF-8"\?>/)
+  assert.match(sitemap,/<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/)
+  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([,value]) => value)
+  assert.ok(urls.includes('https://tasneem.store/'))
+  assert.ok(urls.includes('https://tasneem.store/terms/'))
+  assert.ok(urls.includes('https://tasneem.store/privacy/'))
+  assert.ok(urls.includes('https://tasneem.store/lang/es/'))
+  assert.equal(new Set(urls).size,urls.length)
+  assert.ok(urls.every(value => {
+    const url = new URL(value)
+    return url.origin === 'https://tasneem.store' &&
+      !url.pathname.split('/').some(segment => ['login','cart','admin','api'].includes(segment))
+  }))
+  assert.match(sitemap,/<\/urlset>\n$/)
+})
+
 test('all 32 languages have working pricing, privacy and terms pages on a narrow phone', async () => {
   assert.equal(new Set(languages.map(([code]) => code)).size,32)
   const browser = await chromium.launch({executablePath})

@@ -12,6 +12,8 @@ The homepage, terms and privacy policy use the 32 languages listed in `js/langua
 
 Edit the landing page layout in `scripts/home.html` and the website copy in `scripts/site/<language>.json`. Website strings take precedence over shared strings in `locales/<language>.json`. Run `npm run i18n:check` to validate the dictionaries, then `npm run build` to regenerate the three tracked English pages and the other 93 pages under the ignored `lang/` folder. Commit the English output with the source changes.
 
+The build writes `dist/sitemap.xml` by discovering every public HTML page in the built site. Localized pages and future product pages are included automatically when their HTML is added to the build output; login, cart, admin and API routes are excluded. The deployed sitemap uses `https://tasneem.store` URLs.
+
 ## Run and verify
 
 Node 24 or newer is required.
