@@ -1,10 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { chromium } from 'playwright'
 import { planFrom } from '../js/offers.js'
+import { languages, languageFor } from '../js/languages.js'
 
 const port = '43921'
 const origin = 'http://localhost:' + port
@@ -52,7 +53,7 @@ test('plans lead the Lovable page and store links fit desktop, tablet and phone 
   const browser = await chromium.launch({executablePath})
   try {
     for (const width of [1440,1024,690,601,390,320]) {
-      const page = await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'})
+      const page = await browser.newPage({locale:'en-US',viewport:{width,height:900},reducedMotion:'reduce'})
       const errors = []
       const requests = []
       page.on('pageerror',error => errors.push(error.message))
@@ -110,7 +111,7 @@ test('all five app screenshots open in place and return focus to the correct fea
   const browser = await chromium.launch({executablePath})
   try {
     for (const viewport of [{width:1366,height:800},{width:320,height:640},{width:844,height:390}]) {
-      const page = await browser.newPage({viewport,reducedMotion:'reduce'})
+      const page = await browser.newPage({locale:'en-US',viewport,reducedMotion:'reduce'})
       await page.goto(origin)
       for (const [feature,labels] of Object.entries({
         athan:['Prayer times'], quran:['Translation','Mushaf'], sunnah:['Hadith','Search']
@@ -149,7 +150,7 @@ test('all five app screenshots open in place and return focus to the correct fea
 test('all calls to action open the correct app download dialog without starting a web purchase', async () => {
   const browser = await chromium.launch({executablePath})
   try {
-    const page = await browser.newPage({reducedMotion:'reduce'})
+    const page = await browser.newPage({locale:'en-US',reducedMotion:'reduce'})
     const external = []
     page.on('request',req => {
       if (!req.url().startsWith(origin + '/') || req.url().startsWith(origin + '/api/')) external.push(req.url())
@@ -259,6 +260,82 @@ test('same account owns checkout, redirect alone grants nothing, errors fail clo
     headers:{...headers,...of(two,'2').headers},body:JSON.stringify({plan:'annual'})})).status,503)
   source = 'webhook'
   state['1'] = false
+})
+
+test('all 32 languages have working pricing, privacy and terms pages on a narrow phone', async () => {
+  assert.equal(new Set(languages.map(([code]) => code)).size,32)
+  const browser = await chromium.launch({executablePath})
+  try {
+    const page = await browser.newPage({locale:'en-US',viewport:{width:320,height:780},reducedMotion:'reduce'})
+    const errors = []
+    page.on('pageerror',error => errors.push(error.message))
+    for (const [lang,name] of languages) {
+      const base = lang === 'en' ? '/' : '/lang/' + lang + '/'
+      const copy = JSON.parse(readFileSync(new URL('../scripts/site/' + name + '.json',import.meta.url)))
+      for (const [path,key] of [['','plans.tasks'],['privacy/','privacy.webBody'],['terms/','terms.billingBody']]) {
+        const response = await page.goto(origin + base + path,{waitUntil:'domcontentloaded'})
+        assert.equal(response.status(),200,base + path)
+        const result = await page.evaluate(async () => {
+          await document.fonts.ready
+          const root = document.documentElement
+          const picker = document.querySelector('#language')
+          return {
+            lang:root.lang, dir:root.dir, selected:picker.value, options:picker.options.length,
+            fits:root.scrollWidth <= innerWidth,
+            links:Array.from(document.querySelectorAll('footer nav a'), a => a.pathname),
+            body:document.querySelector('main').textContent
+          }
+        })
+        const {body,...layout} = result
+        assert.deepEqual(layout,{
+          lang, dir:['ar','fa','ur'].includes(lang) ? 'rtl' : 'ltr', selected:lang, options:32,
+          fits:true, links:[base + 'terms/',base + 'privacy/']
+        },base + path)
+        assert.doesNotMatch(body,/\{\{|\}\}|Premium Daily Reminders/)
+        assert.ok(body.includes(copy[key]),base + path + ' ' + key)
+        if (!path) {
+          const price = await page.evaluate(() => {
+            document.querySelector('.plan-button').click()
+            const dialog = document.querySelector('#download-dialog')
+            const text = dialog.querySelector('#dialog-price').textContent
+            const fits = dialog.open && dialog.scrollWidth <= dialog.clientWidth
+            dialog.close()
+            return {text,fits}
+          })
+          assert.ok(price.fits,lang + ' download dialog')
+          assert.match(price.text,/^\$2\.99 USD/)
+        }
+      }
+    }
+    assert.deepEqual(errors,[])
+  } finally { await browser.close() }
+})
+
+test('browser language, shared links and explicit choices keep their priority across pages', async () => {
+  assert.equal(languageFor(['xx','pt-BR']),'pt')
+  assert.equal(languageFor(['tl-PH']),'fil')
+  assert.equal(languageFor(['nb-NO']),'no')
+  assert.equal(languageFor(['xx']),'en')
+  const browser = await chromium.launch({executablePath})
+  try {
+    const page = await browser.newPage({locale:'es-ES',reducedMotion:'reduce'})
+    page.setDefaultTimeout(7500)
+    await page.goto(origin + '/?from=app#quran',{waitUntil:'commit'})
+    await page.waitForURL(origin + '/lang/es/?from=app#quran')
+    await page.selectOption('#language','ar')
+    await page.waitForURL(origin + '/lang/ar/?from=app#quran')
+    await page.locator('footer nav a[href$="/privacy/"]').click()
+    await page.waitForURL(origin + '/lang/ar/privacy/')
+    await page.goto(origin + '/terms/',{waitUntil:'commit'})
+    await page.waitForURL(origin + '/lang/ar/terms/')
+    await page.goto(origin + '/lang/fil/terms/')
+    assert.equal(await page.locator('#language').inputValue(),'fil')
+    await page.selectOption('#language','en')
+    await page.waitForURL(origin + '/terms/?lang=en')
+    await page.locator('header .brand').click()
+    await page.waitForURL(origin + '/')
+    assert.equal(await page.locator('#language').inputValue(),'en')
+  } finally { await browser.close() }
 })
 
 test.after(async () => {

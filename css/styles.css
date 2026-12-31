@@ -16,6 +16,27 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  unicode-range: U+0100-024F, U+02BB-02DD, U+0300-036F, U+1E00-1EFF;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Serif Display';
+  src: url('../node_modules/@fontsource/dm-serif-display/files/dm-serif-display-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-024F, U+02BB-02DD, U+0300-036F, U+1E00-1EFF;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Serif Display';
+  src: url('../node_modules/@fontsource/dm-serif-display/files/dm-serif-display-latin-ext-400-italic.woff2') format('woff2');
+  font-style: italic;
+  unicode-range: U+0100-024F, U+02BB-02DD, U+0300-036F, U+1E00-1EFF;
+  font-display: swap;
+}
+
 /* Tasneem colors */
 :root {
   --background: #f8faff;
@@ -61,7 +82,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--primary); outli
   font-size: 29px;
   letter-spacing: -1px;
 }
-.brand-dot { margin-left: -10px; color: var(--primary); }
+.brand-dot { margin-inline-start: -10px; color: var(--primary); }
 .brand img { display: block; flex-shrink: 0; border-radius: 23%; }
 .site-header nav {
   display: flex;
@@ -93,6 +114,40 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--primary); outli
   z-index: 100;
 }
 .skip-link:focus { top: 10px; }
+
+/* A native language menu stays usable even with a long language name. */
+.header-actions, .locale-picker { display: flex; align-items: center; gap: 12px; }
+.header-inner { gap: 12px; }
+.header-actions { min-width: 0; }
+.locale-picker {
+  position: relative;
+  color: var(--primary);
+  padding: 0 6px;
+  min-height: 42px;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+.locale-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font: 16px system-ui, sans-serif;
+}
+.locale-picker:hover { background: var(--secondary); }
+.locale-picker:focus-within { outline: 2px solid var(--primary); }
+.header-download { min-width: 0; overflow-wrap: anywhere; justify-content: center; }
+.header-inner .brand { white-space: nowrap; flex-shrink: 0; }
+.site-nav { text-align: center; }
+.eyebrow, .value-label { text-transform: uppercase; }
+html:not(:lang(en)) .store-links span { font-size: 13px; overflow-wrap: anywhere; }
+html:not(:lang(en)) .store-links a { flex-wrap: nowrap; min-width: 0; max-width: 100%; }
+:where(.plan-card, .detail-copy, .download-section, footer, .intro) { overflow-wrap: anywhere; }
+:where(.detail-copy, .feature-detail, .plans-wrap) { min-width: 0; }
 
 /* Plans */
 .intro { text-align: center; padding: 55px 0 39px; }
@@ -160,7 +215,7 @@ h1 em, h2 em { color: var(--primary); font-weight: 400; }
   overflow-wrap: anywhere;
   line-height: 1.15;
 }
-.price-row .interval { font-size: 12px; letter-spacing: 0; color: var(--muted-foreground); margin-left: 9px; }
+.price-row .interval { font-size: 12px; letter-spacing: 0; color: var(--muted-foreground); margin-inline-start: 9px; }
 .billing-detail { font-size: 12px; color: var(--muted-foreground); margin-top: 9px; }
 .card-rule { height: 1px; background: var(--border); margin: 25px 0 20px; }
 .includes { font-size: 12px; margin-bottom: 15px; }
@@ -198,7 +253,7 @@ h1 em, h2 em { color: var(--primary); font-weight: 400; }
 .annual .plan-button:hover { filter: brightness(1.13); }
 .value-label {
   position: absolute;
-  right: 15px;
+  inset-inline-end: 15px;
   top: -12px;
   padding: 6px 10px;
   background: var(--primary);
@@ -415,8 +470,8 @@ h1 em, h2 em { color: var(--primary); font-weight: 400; }
 }
 .store-links a:hover { transform: translateY(-2px); }
 .store-links svg { width: 24px; height: 24px; }
-.store-links a>svg:last-child { width: 15px; height: 15px; margin-left: 12px; }
-.store-links span { text-align: left; font-size: 16px; font-weight: 500; line-height: 1.3; }
+.store-links a>svg:last-child { width: 15px; height: 15px; margin-inline-start: 12px; }
+.store-links span { text-align: start; font-size: 16px; font-weight: 500; line-height: 1.3; }
 .store-links small { display: block; font-size: 8px; font-weight: 400; }
 .back-plans {
   display: inline-flex;
@@ -448,7 +503,7 @@ footer>a:not(.brand) { display: flex; gap: 6px; align-items: center; }
 .dialog-note { text-align: center; color: var(--muted-foreground); font-size: 12px; }
 .download-dialog .store-links { margin-top: 5px; }
 .download-dialog .store-links a { flex: 1; padding: 10px; gap: 6px; }
-.download-dialog .store-links a>svg:last-child { margin-left: auto; }
+.download-dialog .store-links a>svg:last-child { margin-inline-start: auto; }
 footer nav { display: flex; gap: 12px; flex-wrap: wrap; }
 footer a:hover, .text-link:hover, .back-plans:hover, .legal a { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -587,7 +642,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .intro p { font-size: 12px; }
   .plan-grid { flex-direction: column; gap: 24px; }
   .plan-card { width: 100%; max-width: none; flex: none; padding: 20px; }
-  .plan-symbol { position: absolute; top: 24px; right: 20px; }
+  .plan-symbol { position: absolute; top: 24px; inset-inline-end: 20px; }
   .price-row { margin-top: 12px; }
   .plan-card li { margin-bottom: 6px; }
   .plan-card ul { margin-bottom: 12px; }
@@ -620,10 +675,10 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width:360px) {
   .store-links a { padding: 9px 10px; gap: 6px; }
   .store-links span { font-size: 14px; }
-  .store-links a>svg:last-child { margin-left: 0; width: 12px; }
+  .store-links a>svg:last-child { margin-inline-start: 0; width: 12px; }
   footer { flex-wrap: wrap; gap: 14px; padding-block: 27px; }
   footer p { flex: 1; font-size: 11px; }
-  footer>span { margin-left: auto; font-size: 11px; }
+  footer>span { margin-inline-start: auto; font-size: 11px; }
   footer nav { order: 1; width: 100%; }
   .download-dialog { padding: 27px; }
   .download-dialog .store-links { flex-direction: column; }
@@ -632,10 +687,50 @@ body:has(dialog[open]) { overflow: hidden; }
 
 @media (max-width:370px) {
   .store-links { flex-direction: column; }
-  .store-links a>svg:last-child { margin-left: auto; }
+  .store-links a>svg:last-child { margin-inline-start: auto; }
   .plan-card { padding-inline: 17px; }
 }
 
+footer { flex-wrap: wrap; }
+footer .footer-brand { margin-inline-end: auto; }
+.value-label { max-width: 86%; }
+.plan-button { text-align: start; }
+.dialog-price { unicode-bidi: plaintext; }
+.download-dialog h2 { padding-inline-end: 26px; }
+.download-dialog form { inset: 0 0 auto; }
+.close-dialog { right: auto; inset-inline-end: 10px; }
+html[dir=rtl] :is(.text-link,.plan-button) svg { transform: scaleX(-1); }
+html[dir=rtl] .brand { direction: ltr; }
+html:is([dir=rtl], :lang(hi), :lang(bn), :lang(ta), :lang(ne)) :is(h1,h2,.eyebrow,.value-label) {
+  letter-spacing: normal;
+  line-height: 1.45;
+}
+@media (max-width: 860px) {
+  .header-inner, .header-actions { gap: 8px; }
+  .site-header nav { gap: 10px; }
+  .header-actions .header-download { padding: 9px 10px; gap: 5px; }
+  .locale-picker { gap: 4px; padding-inline: 3px; }
+}
+@media (max-width: 720px) {
+  .header-actions .header-download svg, .locale-picker svg:last-of-type { display: none; }
+  .download-dialog .store-links { flex-direction: column; }
+  .site-header nav { font-size: 11px; }
+}
+@media (max-width: 600px) {
+  .header-inner { min-height: 73px; height: auto; padding-block: 9px; }
+  footer { gap: 14px; padding-block: 27px; }
+  footer nav { order: 1; width: 100%; }
+  .pricing-notes { text-align: center; }
+  .download-section .store-links { flex-direction: column; max-width: 250px; margin-inline: auto; }
+  .download-section .store-links a>svg:last-child { margin-inline-start: auto; }
+}
+@media (max-width: 400px) {
+  .header-inner .brand { font-size: 21px; gap: 6px; }
+  .brand-dot { margin-inline-start: -6px; }
+  .site-header .brand img { width: 27px; height: 27px; }
+  .header-actions .header-download { font-size: 11px; padding-inline: 7px; }
+  .header-actions .locale-picker { font-size: 11px; }
+}
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none!important; animation: none!important; }

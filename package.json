@@ -10,7 +10,7 @@
     "preview": "node --env-file-if-exists=.env.local server/index.mjs",
     "test": "node --test tests/*.test.mjs",
     "i18n": "node scripts/update-i18n.mjs",
-    "i18n:check": "node scripts/update-i18n.mjs --check"
+    "i18n:check": "node scripts/update-i18n.mjs --check && node scripts/render-legal.mjs --check"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.2.0",

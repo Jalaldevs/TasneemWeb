@@ -183,9 +183,9 @@ export const server = createServer(async (req, res) => {
     }
     if (!['GET','HEAD'].includes(req.method)) return respond(res,405,{error:'Method not allowed'})
     let path = url.pathname
-    if (path === '/') path = '/index.html'
-    if (path === '/privacy' || path === '/privacy/') path = '/privacy/index.html'
-    if (path === '/terms' || path === '/terms/') path = '/terms/index.html'
+    if (/^\/(?:lang\/[a-z]{2,3}(?:\/|$))?(?:(?:terms|privacy)\/?)?$/.test(path)) {
+      path = path.replace(/\/?$/, '/index.html')
+    }
     const file = resolve(root,'.' + decodeURIComponent(path))
     if ((!file.startsWith(root + sep) && file !== root) || !mime[extname(file)]) {
       return respond(res,404,{error:'Not found'})

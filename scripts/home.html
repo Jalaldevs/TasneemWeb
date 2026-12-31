@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="{{description}}" />
+    <meta name="author" content="JalalDevs" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/icon.png" type="image/png" />
+    <meta name="theme-color" content="#f8faff" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <title>{{title}}</title>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#plans">{{skip}}</a>
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#top" aria-label="{{homeLabel}}">
+          <img src="/assets/icon.png" width="36" height="36" alt="" />
+          Tasneem<span class="brand-dot">.</span>
+        </a>
+        <nav class="site-nav" aria-label="{{nav.main}}">
+          <a href="#athan">{{nav.athan}}</a>
+          <a href="#quran">{{nav.quran}}</a>
+          <a href="#sunnah">{{nav.sunnah}}</a>
+        </nav>
+        <div class="header-actions">
+          {{picker}}
+          <button class="header-download" data-download="{{download.title}}" aria-haspopup="dialog">
+            {{nav.download}}
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- PRICING/HERO SECTION -->
+      <section id="plans" class="shell pricing-section" aria-labelledby="plans-title">
+        <div class="intro">
+          <span class="eyebrow pill">
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M9.8 4.7Q10 3 10.8 3t1 1.7l1.1 4.1q.3 1.3 1.7 1.6l4.3 1.2q1.5.4 1.5 1.1t-1.6 1.1l-4.2 1.1q-1.4.4-1.7 1.8l-1.1 4q-.2 1.4-1.1 1.4t-1-1.4l-1.1-4Q8.3 15.4 7 15l-4-1.1q-1.4-.4-1.4-1.2t1.5-1.1l4-1.1Q8.3 10 8.6 8.8z M19 2v5 M16.5 4.5h5 M4 18v3 M2.5 19.5h3"/></svg>
+            {{badge}}
+          </span>
+          <h1 id="plans-title">{{home.lead}}<br/> <em>{{home.emphasis}}</em></h1>
+          <p>{{home.sub}}</p>
+        </div>
+
+        <div class="pricing-layout">
+          <div class="plans-wrap">
+            <div class="plan-grid">
+              <!-- MONTHLY PLAN -->
+              <article class="plan-card">
+                <span class="plan-symbol">
+                  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </span>
+                <h2>{{plans.monthly}}</h2>
+                <p class="plan-subtitle">{{plans.monthPitch}}</p>
+                <div class="price-row">
+                  <span dir="ltr" class="price" id="monthly-price">$2.99</span>
+                  <span class="interval">{{monthInterval}}</span>
+                </div>
+                <p class="billing-detail">{{plans.monthBill}}</p>
+                <div class="card-rule"></div>
+                <p class="includes">{{plans.includes}}</p>
+                <ul>
+                  <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>{{plans.tasks}}</li>
+                  <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>{{features.googleCalendar}}</li>
+                  <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>{{cloud}}</li>
+                  <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>{{plans.events}}</li>
+                </ul>
+                <button class="plan-button" data-download="{{monthDialog}}" aria-haspopup="dialog">
+                  {{plans.buyMonthly}}
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M5 12H19M19 12L12 5M19 12L12 19"/></svg>
+                </button>
+              </article>
+
+              <!-- YEARLY PLAN -->
+              <article class="plan-card annual">
+                <div class="value-label">
+                  <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M9.8 4.7Q10 3 10.8 3t1 1.7l1.1 4.1q.3 1.3 1.7 1.6l4.3 1.2q1.5.4 1.5 1.1t-1.6 1.1l-4.2 1.1q-1.4.4-1.7 1.8l-1.1 4q-.2 1.4-1.1 1.4t-1-1.4l-1.1-4Q8.3 15.4 7 15l-4-1.1q-1.4-.4-1.4-1.2t1.5-1.1l4-1.1Q8.3 10 8.6 8.8z M19 2v5 M16.5 4.5h5 M4 18v3 M2.5 19.5h3"/></svg>
+                  {{bestValue}}
+                </div>
+                <span class="plan-symbol">
+                  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M9.8 4.7Q10 3 10.8 3t1 1.7l1.1 4.1q.3 1.3 1.7 1.6l4.3 1.2q1.5.4 1.5 1.1t-1.6 1.1l-4.2 1.1q-1.4.4-1.7 1.8l-1.1 4q-.2 1.4-1.1 1.4t-1-1.4l-1.1-4Q8.3 15.4 7 15l-4-1.1q-1.4-.4-1.4-1.2t1.5-1.1l4-1.1Q8.3 10 8.6 8.8z M19 2v5 M16.5 4.5h5 M4 18v3 M2.5 19.5h3"/></svg>
+                </span>
+                <h2>{{plans.yearly}}</h2>
+                <p class="plan-subtitle">{{plans.yearPitch}}</p>
+                <div class="price-row">
+                  <span dir="ltr" class="price" id="yearly-price">$21.99</span>
+                  <span class="interval">{{yearInterval}}</span>
+                </div>
+                <p class="billing-detail">{{plans.yearBill}}</p>
+                <div class="card-rule"></div>
+                <p class="includes">{{plans.fullYear}}</p>
+                <ul>
+                  <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>{{plans.tasks}}</li>
+                  <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>{{features.googleCalendar}}</li>
+                  <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>{{cloud}}</li>
+                  <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>{{plans.events}}</li>
+                </ul>
+                <button class="plan-button" data-download="{{yearDialog}}" aria-haspopup="dialog">
+                  {{plans.buyYearly}}
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M5 12H19M19 12L12 5M19 12L12 19"/></svg>
+                </button>
+              </article>
+            </div>
+            <div class="pricing-notes">
+              <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M8.5 11.5l2.5 2.5 4.5-5"/></svg> {{plans.flexible}}</span>
+              <p id="price-note">{{plans.usd}}</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="checkout-note" id="checkout-note">
+          <span class="status-dot"></span>
+          {{plans.app}}
+          <span class="note-secondary">{{plans.soon}}</span>
+        </div>
+      </section>
+
+      <!-- FEATURE DETAILS -->
+      <div class="feature-details shell">
+        <!-- ATHAN DETAIL -->
+        <section class="feature-detail" id="athan">
+          <div class="detail-visual">
+            <button type="button" class="app-screen" data-title="{{screen.athan}}" aria-label="{{nav.preview}} · {{screen.athan}}" aria-haspopup="dialog">
+              <img src="/assets/screenshots/athan.jpeg" width="740" height="1600" loading="lazy" decoding="async" alt="{{alt.athan}}">
+            </button>
+          </div>
+          <div class="detail-copy">
+            <span class="eyebrow">{{athan.kicker}}</span>
+            <h2>{{athan.heading}}</h2>
+            <p>{{athan.body}}</p>
+            <ul>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>{{athan.local}}</li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>{{athan.audio}}</li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>{{athan.methods}}</li>
+            </ul>
+            <button class="text-link" data-download="{{athanDialog}}" aria-haspopup="dialog">{{download.discover}}
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- QURAN DETAIL -->
+        <section class="feature-detail" id="quran">
+          <div class="detail-visual">
+            <button type="button" class="app-screen" data-title="{{screen.quran}}" aria-label="{{nav.preview}} · {{screen.quran}}" aria-haspopup="dialog">
+              <img src="/assets/screenshots/quran.jpeg" width="740" height="1600" loading="lazy" decoding="async" alt="{{alt.quran}}">
+            </button>
+            <button type="button" class="app-screen" data-title="{{screen.mushaf}}" aria-label="{{nav.preview}} · {{screen.mushaf}}" aria-haspopup="dialog">
+              <img src="/assets/screenshots/mushaf.jpeg" width="740" height="1600" loading="lazy" decoding="async" alt="{{alt.mushaf}}">
+            </button>
+          </div>
+          <div class="detail-copy">
+            <span class="eyebrow">{{quran.kicker}}</span>
+            <h2>{{quran.heading}}</h2>
+            <p>{{quran.body}}</p>
+            <ul>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>{{quran.languages}}</li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>{{quran.tools}}</li>
+            </ul>
+            <button class="text-link" data-download="{{quranDialog}}" aria-haspopup="dialog">{{download.discover}}
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- SUNNAH DETAIL -->
+        <section class="feature-detail" id="sunnah">
+          <div class="detail-visual">
+            <button type="button" class="app-screen" data-title="{{screen.sunnah}}" aria-label="{{nav.preview}} · {{screen.sunnah}}" aria-haspopup="dialog">
+              <img src="/assets/screenshots/sunnah.jpeg" width="740" height="1600" loading="lazy" decoding="async" alt="{{alt.sunnah}}">
+            </button>
+            <button type="button" class="app-screen" data-title="{{screen.search}}" aria-label="{{nav.preview}} · {{screen.search}}" aria-haspopup="dialog">
+              <img src="/assets/screenshots/sunnah-search.jpeg" width="740" height="1600" loading="lazy" decoding="async" alt="{{alt.search}}">
+            </button>
+          </div>
+          <div class="detail-copy">
+            <span class="eyebrow">{{sunnah.kicker}}</span>
+            <h2>{{sunnah.heading}}</h2>
+            <p>{{sunnah.body}}</p>
+            <ul>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>{{sunnah.books}}</li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>{{sunnah.search}}</li>
+            </ul>
+            <button class="text-link" data-download="{{sunnahDialog}}" aria-haspopup="dialog">{{download.discover}}
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- DOWNLOAD SECTION -->
+      <section class="download-section shell" id="download">
+        <div class="download-ornament">
+          <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </div>
+        <span class="eyebrow">{{download.kicker}}</span>
+        <h2>{{download.heading}} <em>{{download.highlight}}</em></h2>
+        <p>{{download.availability}}</p>
+        <div class="store-links">
+          <a href="https://apps.apple.com/us/app/tasneem/id6768175192" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.1 12.6c0-2 1.6-3 1.7-3.1-1-1.5-2.5-1.7-3-1.7-1.3-.1-2.6.8-3.2.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.6 2.2-1.5 2.7-.4 6.7 1.1 8.9.7 1 1.5 2.1 2.6 2 1.1 0 1.5-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 1.9-1.1 2.6-2.1.8-1.2 1.2-2.3 1.2-2.4-.1 0-2.3-.9-2.3-3.8ZM15 6.4c.6-.8 1.1-1.8 1-2.9-1 .1-2.1.7-2.8 1.5-.6.7-1.1 1.8-1 2.8 1.1.1 2.2-.6 2.8-1.4Z"/></svg>
+            <span>{{appleBadge}}</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.jalaldevs.tasneem" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3.5Q4 2 5.5 3l15 8.1q1.3.9 0 1.8l-15 8.1Q4 22 4 20.5ZM5 3l12 12M5 21 17 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>{{playBadge}}</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+        </div>
+        <a class="back-plans" href="#plans">{{hero.cta}}
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </a>
+      </section>
+    </main>
+
+    <footer class="shell">
+      <a href="#top" class="brand footer-brand">
+        <img src="/assets/icon.png" width="26" height="26" alt="" />
+        Tasneem
+      </a>
+      <nav aria-label="{{nav.legal}}"><a href="{{base}}terms/">{{footer.terms}}</a><a href="{{base}}privacy/">{{footer.privacy}}</a></nav>
+      <span>© <span id="year"></span> Tasneem</span>
+    </footer>
+
+    <!-- SCREENSHOT DIALOG -->
+    <dialog id="screen-dialog" aria-labelledby="screen-title">
+      <form method="dialog">
+        <h2 id="screen-title"></h2>
+        <button class="close-dialog" aria-label="{{closeScreen}}">×</button>
+      </form>
+      <img width="740" height="1600" alt="">
+    </dialog>
+
+    <!-- DOWNLOAD DIALOG -->
+    <dialog id="download-dialog" class="download-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-desc">
+      <span class="dialog-icon">
+        <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+      </span>
+      <span class="eyebrow">{{badge}}</span>
+      <h2 id="dialog-title">{{download.title}}</h2>
+      <p id="dialog-desc">{{download.body}}</p>
+      <p id="dialog-price" data-cancel="{{plans.cancelAnytime}}" class="dialog-price" hidden></p>
+      <div class="store-links">
+        <a href="https://apps.apple.com/us/app/tasneem/id6768175192" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.1 12.6c0-2 1.6-3 1.7-3.1-1-1.5-2.5-1.7-3-1.7-1.3-.1-2.6.8-3.2.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.6 2.2-1.5 2.7-.4 6.7 1.1 8.9.7 1 1.5 2.1 2.6 2 1.1 0 1.5-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 1.9-1.1 2.6-2.1.8-1.2 1.2-2.3 1.2-2.4-.1 0-2.3-.9-2.3-3.8ZM15 6.4c.6-.8 1.1-1.8 1-2.9-1 .1-2.1.7-2.8 1.5-.6.7-1.1 1.8-1 2.8 1.1.1 2.2-.6 2.8-1.4Z"/></svg>
+          <span>{{appleBadge}}</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=com.jalaldevs.tasneem" target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3.5Q4 2 5.5 3l15 8.1q1.3.9 0 1.8l-15 8.1Q4 22 4 20.5ZM5 3l12 12M5 21 17 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span>{{playBadge}}</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </a>
+      </div>
+      <p class="dialog-note">{{plans.soon}}</p>
+      <form method="dialog"><button class="close-dialog" aria-label="{{nav.close}}">×</button></form>
+    </dialog>
+
+    <script type="module" src="/js/site.js"></script>
+  </body>
+</html>

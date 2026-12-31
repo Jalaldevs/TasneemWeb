@@ -6,6 +6,12 @@ A compact, responsive pricing page for the Tasneem mobile app. The page leads wi
 
 The public page shows the plans and opens the App Store and Google Play links. Subscriptions are handled in the mobile app. The page makes no sign-in or billing requests. The server and offer tests are retained for future work. Setting billing environment variables alone will not enable checkout on this page.
 
+## Languages
+
+The homepage, terms and privacy policy use the 32 languages listed in `js/languages.js`. Visitors can pick a language in the header. The site remembers that choice on the device and uses browser preferences on the first visit. Direct localized links such as `/lang/es/` and `/lang/ar/privacy/` open in the requested language. English uses the root paths and can be requested explicitly with `?lang=en`.
+
+Edit the landing page layout in `scripts/home.html` and the website copy in `scripts/site/<language>.json`. Website strings take precedence over shared strings in `locales/<language>.json`. Run `npm run i18n:check` to validate the dictionaries, then `npm run build` to regenerate the three tracked English pages and the other 93 pages under the ignored `lang/` folder. Commit the English output with the source changes.
+
 ## Run and verify
 
 Node 24 or newer is required.

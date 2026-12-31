@@ -1,3 +1,5 @@
+import './language-picker.js'
+
 const $ = selector => document.querySelector(selector)
 
 const download = $('#download-dialog')
@@ -10,7 +12,7 @@ for (const trigger of document.querySelectorAll('[data-download]')) {
     const price = $('#dialog-price')
     price.hidden = !card
     price.textContent = card
-      ? card.querySelector('.price').textContent + ' ' + card.querySelector('.interval').textContent + ' · Cancel anytime'
+      ? card.querySelector('.price').textContent + ' ' + card.querySelector('.interval').textContent + ' · ' + price.dataset.cancel
       : ''
     download.showModal()
   })
